@@ -1841,7 +1841,7 @@ window.API = (function () {
   const fira = addUser({ username: 'fira', email: 'fira@x.id', name: 'Fira Maharani', faculty: 'FK', interests: ['musik', 'kuliner'], ksm: 'KSM Medika', angkatan: 2024 });
   const gita = addUser({ username: 'gita', email: 'gita@x.id', name: 'Gita Nirmala', faculty: 'FIKES', interests: ['basket', 'kuliner'] });
 
-  let session = me0.id;
+  let session = 0;
   const meU = () => {
     const u = users.find((x) => x.id === session);
     if (!u) throw fail('Silakan login dulu.', 'AUTH');
