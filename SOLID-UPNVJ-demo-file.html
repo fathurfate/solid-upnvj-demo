@@ -1,0 +1,4396 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#455C36" />
+    <meta
+      name="description"
+      content="SOLID UPNVJ: chat, teman, dan rencana ketemu lintas fakultas."
+    />
+    <title>SOLID UPNVJ (demo)</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <style>:root {
+  --bg: #E8EAE6;
+  --paper: #F7F7F3;
+  --ink: #3C3D37;
+  --ink-2: #5F6158;
+  --sage: #7C9473;
+  --moss: #697565;
+  --forest: #455C36;
+  --deep: #01321C;
+  --coral: #D96868;
+  --cream: #ECDFCC;
+  --amber: #D49837;
+  --orange: #F8A41E;
+  --bd: 2px solid var(--ink);
+  --r: 14px;
+  --font-head: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3 { font-family: var(--font-head); font-variation-settings: 'SOFT' 100, 'WONK' 1; margin: 0; line-height: 1.05; letter-spacing: -0.01em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--forest); }
+svg { display: block; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 16px; border: var(--bd); border-radius: 12px;
+  background: var(--ink); color: var(--cream); font-weight: 700; font-size: 14px;
+  box-shadow: 0 3px 0 var(--ink); transform: translateY(-3px);
+  transition: transform .08s, box-shadow .08s; white-space: nowrap;
+}
+.btn:active { transform: translateY(0); box-shadow: 0 0 0 var(--ink); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn svg { width: 18px; height: 18px; }
+.btn.coral { background: var(--coral); color: var(--ink); }
+.btn.sage { background: var(--sage); color: var(--ink); }
+.btn.paper { background: var(--paper); color: var(--ink); }
+.btn.sm { padding: 6px 11px; font-size: 13px; border-radius: 10px; }
+.btn.block { width: 100%; }
+.btn.flat { box-shadow: none; transform: none; }
+.btn.flat:active { transform: translateY(1px); }
+.icon-btn {
+  width: 38px; height: 38px; border: var(--bd); border-radius: 11px; background: var(--paper);
+  display: grid; place-items: center; padding: 0;
+}
+.icon-btn svg { width: 20px; height: 20px; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--forest); font-weight: 700; text-decoration: underline; }
+
+/* forms */
+.field { display: grid; gap: 5px; margin-bottom: 12px; }
+.field > span { font-size: 13px; font-weight: 700; }
+.field small { color: var(--ink-2); font-size: 12px; }
+.in {
+  width: 100%; padding: 10px 12px; border: var(--bd); border-radius: 11px; background: var(--paper);
+  outline: none; min-height: 44px;
+}
+.in:focus { box-shadow: 0 0 0 3px var(--cream), 0 0 0 5px var(--forest); }
+textarea.in { resize: vertical; min-height: 70px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.err { color: #A23535; font-weight: 700; font-size: 13px; min-height: 18px; margin: 4px 0 10px; }
+
+/* small bits */
+.chip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 7px;
+  border: 1.5px solid var(--ink); border-radius: 99px; font-size: 12px; font-weight: 700; background: var(--paper);
+}
+.chip i { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.badge {
+  min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: var(--coral);
+  border: 1.5px solid var(--ink); font-size: 11px; font-weight: 700; display: inline-grid; place-items: center; color: var(--ink);
+}
+.muted { color: var(--ink-2); }
+.card { background: var(--paper); border: var(--bd); border-radius: 16px; padding: 16px; }
+
+.av {
+  width: 48px; height: 48px; flex: none; border: var(--bd); border-radius: 14px; background: var(--cream);
+  overflow: hidden; position: relative;
+}
+.av svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.av.lg { width: 96px; height: 96px; border-radius: 22px; }
+.av.sm { width: 34px; height: 34px; border-radius: 10px; border-width: 1.5px; }
+.av.group { display: grid; place-items: center; background: var(--sage); font-family: var(--font-head); font-weight: 900; font-size: 18px; }
+
+/* auth */
+.auth { min-height: 100dvh; display: grid; grid-template-columns: 1.1fr 1fr; }
+.auth-hero { background: var(--forest); color: var(--cream); padding: 48px 56px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+.wordmark { font-family: var(--font-head); font-variation-settings: 'SOFT' 100, 'WONK' 1; font-weight: 900; font-size: clamp(64px, 10vw, 132px); line-height: .85; color: var(--sage); letter-spacing: -0.02em; }
+.wordmark span { color: var(--coral); font-size: .5em; vertical-align: top; margin-left: 4px; }
+.kicker { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--cream); opacity: .85; margin: 14px 0 0; }
+.auth-hero h1 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 800; max-width: 17ch; color: var(--cream); }
+.auth-hero p { max-width: 42ch; margin: 12px 0 0; opacity: .9; }
+.hero-crew { display: flex; gap: 10px; align-items: flex-end; }
+.hero-crew .av { width: 84px; height: 84px; border-color: var(--cream); border-radius: 20px; }
+.hero-crew .av:nth-child(2) { background: #F3C9B8; transform: translateY(-10px); }
+.hero-crew .av:nth-child(3) { background: #CFE0C5; }
+.auth-card-wrap { display: grid; place-items: center; padding: 28px 20px; }
+.auth-card { width: 100%; max-width: 420px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; border: var(--bd); border-radius: 12px; overflow: hidden; margin-bottom: 18px; background: var(--paper); }
+.tabs button { border: 0; background: none; padding: 10px; font-weight: 700; }
+.tabs button.on { background: var(--ink); color: var(--cream); }
+.demo-hint { border: 2px dashed var(--moss); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 14px; background: var(--cream); }
+
+/* shell */
+.shell { height: 100vh; height: var(--app-h, 100dvh); display: grid; grid-template-columns: 88px 1fr; }
+.rail { background: var(--forest); color: var(--cream); display: flex; flex-direction: column; align-items: center; padding: 16px 0; gap: 8px; border-right: var(--bd); }
+.rail .logo { font-family: var(--font-head); font-weight: 900; font-size: 22px; color: var(--sage); margin-bottom: 14px; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+.rail .logo b { color: var(--coral); }
+.nav-btn { position: relative; width: 64px; padding: 9px 0 7px; border: 0; background: none; color: var(--cream); border-radius: 14px; display: grid; justify-items: center; gap: 3px; font-size: 11px; font-weight: 700; opacity: .8; }
+.nav-btn svg { width: 24px; height: 24px; }
+.nav-btn.on { background: var(--cream); color: var(--ink); opacity: 1; }
+.nav-btn .badge { position: absolute; top: 2px; right: 8px; }
+.rail .spacer { flex: 1; }
+.content { min-width: 0; min-height: 0; overflow: hidden; }
+
+/* chat split */
+.split { height: 100%; display: grid; grid-template-columns: 340px 1fr; }
+.list { border-right: var(--bd); background: var(--paper); display: flex; flex-direction: column; min-height: 0; }
+.list-head { padding: 18px 16px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.list-head h2 { font-size: 28px; }
+.list-tools { display: flex; gap: 6px; }
+.list-body { overflow-y: auto; flex: 1; padding: 0 10px 14px; }
+.conv { width: 100%; display: flex; gap: 11px; align-items: center; padding: 9px 8px; border: 2px solid transparent; border-radius: 14px; background: none; text-align: left; }
+.conv:hover { background: var(--bg); }
+.conv.on { background: var(--cream); border-color: var(--ink); }
+.conv .meta { flex: 1; min-width: 0; }
+.conv .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.conv .nm { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.conv .tm { font-size: 11px; color: var(--ink-2); flex: none; }
+.conv .pv { display: flex; justify-content: space-between; gap: 8px; align-items: center; color: var(--ink-2); font-size: 13px; }
+.conv .pv span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.empty { text-align: center; padding: 36px 20px; color: var(--ink-2); }
+.empty h3 { color: var(--ink); font-size: 22px; margin-bottom: 8px; }
+.empty p { margin: 0 0 14px; }
+
+.chat { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); }
+.chat-head { display: flex; align-items: center; gap: 11px; padding: 11px 14px; border-bottom: var(--bd); background: var(--paper); }
+.chat-head .t { flex: 1; min-width: 0; }
+.chat-head .t strong { display: block; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat-head .t span { font-size: 12px; color: var(--ink-2); }
+.back-btn { display: none; }
+.msgs { flex: 1; overflow-y: auto; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 4px; }
+.day-sep { align-self: center; font-size: 11px; font-weight: 700; background: var(--cream); border: 1.5px solid var(--ink); border-radius: 99px; padding: 2px 10px; margin: 10px 0 6px; }
+.m { display: flex; gap: 8px; max-width: min(78%, 560px); align-items: flex-end; }
+.m.me { align-self: flex-end; flex-direction: row-reverse; }
+.m .bub { border: var(--bd); border-radius: 16px 16px 16px 4px; background: var(--paper); padding: 7px 11px 6px; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.m.me .bub { background: var(--forest); color: var(--cream); border-radius: 16px 16px 4px 16px; }
+.m .who { display: block; font-size: 12px; font-weight: 700; color: var(--moss); margin-bottom: 1px; }
+.m .ts { display: block; font-size: 10.5px; opacity: .65; text-align: right; margin-top: 2px; }
+.m .av.sm { visibility: hidden; }
+.m.first .av.sm { visibility: visible; }
+.m.cont { margin-top: -1px; }
+.sys { align-self: center; font-size: 12px; color: var(--ink-2); margin: 6px 0; text-align: center; }
+.more-btn { align-self: center; margin-bottom: 8px; }
+
+.plan { align-self: center; width: min(100%, 420px); background: var(--cream); border: var(--bd); border-radius: 16px; box-shadow: 0 4px 0 var(--ink); margin: 8px 0 12px; overflow: hidden; }
+.plan .ph { background: var(--coral); border-bottom: var(--bd); padding: 6px 12px; font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; }
+.plan .pb { padding: 12px 14px; display: grid; gap: 4px; }
+.plan h4 { margin: 0; font-family: var(--font-head); font-size: 21px; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+.plan .pl { display: flex; gap: 7px; align-items: center; font-size: 14px; }
+.plan .pl svg { width: 16px; height: 16px; flex: none; }
+.plan .pr { display: flex; gap: 6px; padding: 0 14px 12px; flex-wrap: wrap; align-items: center; }
+.plan .pr .who-go { font-size: 12px; color: var(--ink-2); flex-basis: 100%; }
+.rsvp.on { background: var(--forest); color: var(--cream); }
+.rsvp.no.on { background: var(--coral); color: var(--ink); }
+
+.composer { display: flex; gap: 8px; padding: 10px 12px 12px; border-top: var(--bd); background: var(--paper); align-items: flex-end; }
+.composer textarea { flex: 1; resize: none; max-height: 120px; min-height: 44px; padding: 10px 12px; border: var(--bd); border-radius: 12px; background: var(--bg); outline: none; }
+.composer textarea:focus { background: #fff; }
+.no-chat { height: 100%; display: grid; place-items: center; padding: 24px; text-align: center; }
+.no-chat .art { width: 190px; margin: 0 auto 16px; }
+
+/* generic page */
+.page { height: 100%; overflow-y: auto; padding: 28px clamp(16px, 4vw, 48px) 40px; }
+.page-in { max-width: 920px; margin: 0 auto; }
+.page-head { margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.page-head h2 { font-size: clamp(32px, 5vw, 46px); }
+.page-head p { margin: 6px 0 0; color: var(--ink-2); }
+.sec-title { font-size: 22px; margin: 26px 0 10px; display: flex; align-items: center; gap: 8px; }
+.searchbar { display: grid; grid-template-columns: 1fr 200px; gap: 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.ucard { display: flex; gap: 12px; align-items: center; padding: 11px; background: var(--paper); border: var(--bd); border-radius: 16px; cursor: pointer; }
+.ucard .ub { flex: 1; min-width: 0; }
+.ucard .ub strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ucard .ub .un { font-size: 12px; color: var(--ink-2); display: block; margin-bottom: 4px; }
+.ucard .ua { display: flex; flex-direction: column; gap: 6px; }
+
+.pitem { display: flex; gap: 14px; background: var(--paper); border: var(--bd); border-radius: 16px; padding: 12px; margin-bottom: 12px; }
+.dateblock { width: 64px; flex: none; border: var(--bd); border-radius: 12px; background: var(--cream); text-align: center; overflow: hidden; align-self: flex-start; }
+.dateblock small { display: block; background: var(--coral); border-bottom: var(--bd); font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 2px 0; }
+.dateblock b { display: block; font-family: var(--font-head); font-size: 28px; line-height: 1.15; }
+.pitem .pi { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.pitem h4 { margin: 0; font-family: var(--font-head); font-size: 20px; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+.pitem .acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+
+.places { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.place { background: var(--paper); border: var(--bd); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.place .tile { height: 70px; border-bottom: var(--bd); display: flex; align-items: flex-end; padding: 8px 12px; font-family: var(--font-head); font-weight: 900; font-size: 22px; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+.place .pbody { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.place .pbody p { margin: 0; font-size: 13.5px; color: var(--ink-2); flex: 1; }
+.place .tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.place .pact { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+
+/* profile */
+.prof { display: grid; grid-template-columns: 250px 1fr; gap: 22px; align-items: start; }
+.prof-side { display: grid; gap: 14px; justify-items: center; text-align: center; }
+.prof-side .av.xl { width: 170px; height: 170px; border-radius: 34px; }
+.prof-side h3 { font-size: 26px; }
+.teaser { display: flex; gap: 12px; align-items: center; background: var(--cream); border: 2px dashed var(--moss); border-radius: 16px; padding: 14px; margin-top: 16px; }
+.teaser svg { width: 54px; height: 54px; flex: none; }
+.teaser p { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
+
+/* avatar editor */
+.ed { display: grid; grid-template-columns: 190px 1fr; gap: 18px; }
+.ed-prev { position: sticky; top: 0; align-self: start; display: grid; gap: 10px; justify-items: center; }
+.ed-prev .av { width: 170px; height: 220px; border-radius: 24px; }
+.ed-opts { display: grid; gap: 14px; }
+.ed-opts h5 { margin: 0 0 6px; font-size: 13px; }
+.opt-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.opt { border: 2px solid var(--ink); background: var(--paper); border-radius: 10px; padding: 5px 10px; font-size: 13px; font-weight: 700; }
+.opt.on { background: var(--ink); color: var(--cream); }
+.sw { width: 30px; height: 30px; border-radius: 9px; border: 2px solid var(--ink); padding: 0; }
+.sw.on { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+
+/* modal and toast */
+.overlay { position: fixed; inset: 0; background: rgba(60, 61, 55, .55); display: grid; place-items: center; padding: 16px; z-index: 70; }
+.modal { width: min(560px, 100%); max-height: 92dvh; display: flex; flex-direction: column; background: var(--bg); border: var(--bd); border-radius: 20px; box-shadow: 0 6px 0 var(--ink); overflow: hidden; }
+.modal.wide { width: min(720px, 100%); }
+.modal-h { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: var(--bd); background: var(--cream); }
+.modal-h h3 { font-size: 24px; }
+.modal-b { padding: 16px; overflow-y: auto; }
+.modal-f { padding: 12px 16px; border-top: var(--bd); display: flex; gap: 8px; justify-content: flex-end; background: var(--paper); }
+.pick { display: grid; gap: 6px; max-height: 220px; overflow-y: auto; margin-bottom: 12px; }
+.pick label { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); }
+.pick input { width: 18px; height: 18px; accent-color: var(--forest); }
+.code-box { display: flex; gap: 8px; align-items: center; background: var(--cream); border: 2px dashed var(--moss); border-radius: 12px; padding: 8px 12px; margin-bottom: 14px; }
+.code-box b { font-family: var(--font-head); font-size: 26px; letter-spacing: .12em; flex: 1; }
+.mem { display: flex; gap: 10px; align-items: center; padding: 5px 0; }
+.toast-box { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 80; display: grid; gap: 8px; width: min(92vw, 380px); }
+.toast { background: var(--ink); color: var(--cream); border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 14px; border: 2px solid var(--ink); }
+.toast.bad { background: var(--coral); color: var(--ink); }
+.proto-tag { position: fixed; top: 0; left: 50%; transform: translateX(-50%); pointer-events: none; z-index: 70; border-top: 0; border-radius: 0 0 10px 10px; white-space: nowrap; font-size: 10px !important; background: var(--orange); border: var(--bd); border-radius: 99px; font-size: 11px; font-weight: 700; padding: 2px 10px; }
+
+/* ruang 3D */
+.room { position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: var(--app-h, 100dvh); z-index: 60; background: #C9CEC4; display: flex; flex-direction: column; }
+.room-head { display: flex; align-items: center; gap: 11px; padding: 10px 14px; background: var(--paper); border-bottom: var(--bd); }
+.room-head .t { min-width: 0; }
+.room-head .t strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.room-head .t span { font-size: 12px; color: var(--ink-2); }
+.room-cv { flex: 1; width: 100%; min-height: 0; touch-action: none; cursor: crosshair; display: block; }
+.room-hint { position: absolute; left: 50%; transform: translateX(-50%); bottom: 82px; background: var(--ink); color: var(--cream); font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 99px; pointer-events: none; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+.room-comp { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+
+/* mobile */
+@media (max-width: 899px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth-hero { padding: 28px 22px 24px; gap: 18px; }
+  .hero-crew .av { width: 64px; height: 64px; }
+  .wordmark { font-size: 76px; }
+  .shell { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .rail { order: 2; flex-direction: row; justify-content: space-around; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); border-right: 0; border-top: var(--bd); gap: 0; }
+  .rail .logo, .rail .spacer { display: none; }
+  .nav-btn { width: auto; flex: 1; max-width: 90px; padding: 6px 0 5px; }
+  .nav-btn .badge { right: 18%; }
+  .split { grid-template-columns: 1fr; }
+  .split .chat { display: none; }
+  .split.has-chat .list { display: none; }
+  .split.has-chat .chat { display: flex; }
+  .shell.in-chat { grid-template-rows: 1fr; }
+  .shell.in-chat .rail { display: none; }
+  .back-btn { display: grid; }
+  .m { max-width: 88%; }
+  .prof { grid-template-columns: 1fr; }
+  .ed { grid-template-columns: 1fr; }
+  .ed-prev { position: static; }
+  .ed-prev .av { width: 120px; height: 156px; }
+  .searchbar { grid-template-columns: 1fr; }
+  .overlay { align-items: end; padding: 0; }
+  .modal { border-radius: 20px 20px 0 0; width: 100%; max-height: 94dvh; }
+  .page { padding-top: 20px; }
+}
+@media (max-width: 899px) { .proto-tag { display: none; } }
+
+.room-tools { position: absolute; left: 0; right: 0; bottom: 118px; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 0 12px; flex-wrap: wrap; }
+.room-tools .emotes { display: flex; gap: 6px; }
+.room-tools .chip { cursor: pointer; background: var(--cream); }
+.theme-sel { font: inherit; font-weight: 700; font-size: 13px; border: 2px solid var(--ink); border-radius: 99px; padding: 4px 10px; background: var(--cream); color: var(--ink); }
+
+/* komponen yang ditambah setelah desain awal: badge, saran, minat, penjelajah fakultas, pembuka obrolan */
+.btn.danger { background: var(--coral); color: var(--ink); }
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.plan-wrap { align-self: center; width: min(100%, 420px); }
+.grow { flex: 1; }
+.cap { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.hint { color: var(--ink-2); font-size: 12px; margin: -4px 0 12px; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.vprof { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.vprof > div:last-child { flex: 1; min-width: 200px; display: grid; gap: 8px; }
+.vprof h3 { font-size: 24px; }
+.vprof dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; margin: 0; }
+.vprof dt { color: var(--ink-2); }
+.vprof dd { font-weight: 700; margin: 0; }
+.place .area { font-size: 12px; color: var(--ink-2); }
+.place .note { font-size: 14px; color: var(--ink-2); flex: 1; }
+.minat { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.minat-set { border: 0; padding: 0; margin: 0 0 12px; }
+.minat-set legend { font-size: 13px; font-weight: 700; padding: 0; margin-bottom: 8px; }
+.opt-check { position: relative; }
+.opt-check input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.opt-check span { display: inline-block; border: var(--bd); border-radius: 99px; padding: 4px 12px; min-height: 32px; font-size: 13px; font-weight: 700; background: var(--paper); }
+.opt-check input:checked + span { background: var(--sage); }
+.opt-check input:focus-visible + span { outline: 3px solid var(--amber); outline-offset: 2px; }
+.explore { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+.tile-fac { width: 100%; display: grid; justify-items: start; text-align: left; padding: 12px; border: var(--bd); border-radius: var(--r); background: var(--paper); box-shadow: 0 3px 0 var(--ink); }
+.tile-fac[aria-pressed='true'] { background: var(--cream); }
+.tile-fac .dot { width: 8px; height: 8px; border-radius: 50%; margin-bottom: 4px; }
+.tile-fac .muted { font-size: 12px; }
+.openers { align-self: center; text-align: center; margin: 16px 0; max-width: 460px; }
+.openers .opt-row { justify-content: center; margin-top: 8px; }
+.openers .opt { text-align: left; height: auto; white-space: normal; }
+.badge-box { display: grid; gap: 2px; padding: 10px 14px; border-radius: var(--r); background: var(--paper); border: 2px dashed var(--ink); text-align: left; }
+.badge-box.has { background: var(--cream); border: var(--bd); box-shadow: 0 3px 0 var(--ink); }
+.badge-box strong { color: var(--forest); font-family: var(--font-head); }
+.badge-box span, .badge-box small { color: var(--ink-2); font-size: 13px; }
+.badge-chip { background: var(--amber); color: var(--ink); border: var(--bd); }
+
+/* penyesuaian untuk markup terbaru */
+.nav-btn[aria-current='page'] { background: var(--cream); color: var(--ink); opacity: 1; }
+.tabs button[aria-selected='true'] { background: var(--ink); color: var(--cream); }
+.tabs button { cursor: pointer; }
+dialog.modal { padding: 0; color: var(--ink); }
+dialog.modal::backdrop { background: rgba(60, 61, 55, 0.45); }
+.modal > header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: var(--bd); background: var(--cream); }
+.modal > header h2 { font-size: 24px; }
+.modal > footer { padding: 12px 16px; border-top: var(--bd); display: flex; gap: 8px; justify-content: flex-end; background: var(--paper); }
+.page-head h1 { font-size: clamp(32px, 5vw, 46px); }
+.list-head h1 { font-size: 28px; }
+.prof-side h2 { font-size: 26px; }
+.chat-head .t h2 { font-size: 16px; font-family: var(--font); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
+.chat-head .t p { margin: 0; font-size: 12px; color: var(--ink-2); }
+.room-head .t h2 { font-size: 16px; font-family: var(--font); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
+.room-head .t p { margin: 0; font-size: 12px; color: var(--ink-2); }
+.t-btn { background: none; border: 0; padding: 4px 6px; margin: -4px -6px; text-align: left; cursor: pointer; border-radius: 10px; }
+.t-btn:hover { background: var(--cream); }
+.sec-title { font-size: 22px; margin: 22px 0 10px; }
+
+/* chat: cari nama */
+.conv-search { padding: 0 16px 10px; }
+.conv-search .in { width: 100%; }
+
+/* teman: kolom cari di atas, filter di bawahnya */
+.searchbar { grid-template-columns: 1fr; margin-bottom: 8px; }
+.filters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.filters .field { margin-bottom: 0; }
+#qreset { justify-self: start; }
+.bell-wrap { position: relative; }
+.bell-wrap > .icon-btn { position: relative; }
+.bell-wrap .badge { position: absolute; top: -6px; right: -6px; }
+.bell-menu { position: absolute; right: 0; top: calc(100% + 8px); width: min(360px, 88vw); background: var(--paper); border: var(--bd); border-radius: 16px; box-shadow: 0 5px 0 var(--ink); z-index: 30; overflow: hidden; }
+.bell-menu[hidden] { display: none; }
+.bell-menu ul { list-style: none; margin: 0; padding: 0; }
+.menu-h { font-size: 14px; padding: 10px 14px 4px; font-family: var(--font); font-weight: 700; color: var(--ink-2); }
+.req-item, .act-item { display: flex; gap: 10px; align-items: center; padding: 8px 14px; }
+.req-item .rb { flex: 1; min-width: 0; display: grid; }
+.req-item .rb span { font-size: 12px; }
+.act-item.new { background: #F3EAD9; }
+.act-item p { margin: 0; font-size: 14px; }
+.act-item time { font-size: 12px; }
+.menu-more { display: block; width: 100%; padding: 11px; border: 0; border-top: var(--bd); background: var(--cream); font-weight: 700; cursor: pointer; }
+.menu-empty { padding: 14px; }
+.act-list { list-style: none; margin: 0; padding: 0; background: var(--paper); border: var(--bd); border-radius: 16px; overflow: hidden; }
+.act-list .act-item + .act-item { border-top: 1.5px solid var(--cream); }
+
+/* jadwal di dalam chat */
+.sched .tabs { margin-bottom: 14px; }
+.sched .pitem { margin-bottom: 10px; }
+.org-set, .minat-set { border: 0; padding: 0; margin: 0 0 12px; }
+.org-set legend { font-size: 13px; font-weight: 700; padding: 0; margin-bottom: 8px; }
+.org dd { margin: 0; }
+.row.three { grid-template-columns: repeat(3, 1fr); }
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.card-head h2 { font-size: 24px; }
+#profFields { border: 0; padding: 0; margin: 0; min-width: 0; }
+#profFields:disabled .in { background: var(--bg); border-style: dashed; color: var(--ink-2); }
+#profFields:disabled .opt-check { opacity: 0.7; }
+
+/* map kampus */
+.map-page { height: 100%; display: flex; flex-direction: column; padding: 18px 20px 14px; gap: 10px; }
+.map-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.map-head h1 { font-size: clamp(28px, 4vw, 40px); }
+.map-head p { margin: 4px 0 0; color: var(--ink-2); font-size: 14px; }
+.map-stage { position: relative; flex: 1; min-height: 240px; border: var(--bd); border-radius: 18px; overflow: hidden; background: #CFE3F0; box-shadow: 0 5px 0 var(--ink); display: flex; }
+.act-btn { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); }
+.map-emotes { display: flex; gap: 8px; justify-content: center; }
+.map-emotes .chip { cursor: pointer; background: var(--cream); padding: 6px 14px; }
+
+@media (max-width: 899px) {
+  .filters { grid-template-columns: 1fr 1fr; }
+  .row.three { grid-template-columns: 1fr; }
+  .map-page { padding: 12px 12px 8px; }
+}
+.list-sub { font-family: var(--font); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); padding: 12px 16px 4px; }
+.see-friends { margin: 26px 0 8px; }
+.see-friends .btn { gap: 8px; }
+.see-friends svg { width: 20px; height: 20px; }
+
+/* revisi 3 Des: Lihat Teman di samping lonceng, tombol kembali di kiri, lonceng di HP */
+.head-tools { display: flex; align-items: center; gap: 10px; }
+.head-tools .btn { gap: 8px; }
+.head-tools .btn svg { width: 20px; height: 20px; }
+.back-head { justify-content: flex-start; align-items: center; flex-wrap: nowrap; }
+.back-head > div { min-width: 0; }
+.back-head .icon-btn { flex: none; }
+@media (max-width: 899px) {
+  .page-head { align-items: stretch; }
+  .head-tools { width: 100%; justify-content: space-between; }
+  .head-tools .btn { flex: 1; justify-content: center; }
+  .bell-wrap { position: static; }
+  .bell-menu { position: fixed; left: 12px; right: 12px; width: auto; top: 120px; max-height: calc(100dvh - 190px); overflow-y: auto; }
+}
+
+/* chat di Map */
+.map-log { position: absolute; left: 10px; bottom: 10px; right: 10px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; align-items: flex-start; }
+.map-log p { margin: 0; max-width: min(100%, 360px); background: rgba(247, 247, 243, 0.94); border: 2px solid var(--ink); border-radius: 12px; padding: 3px 10px; font-size: 13px; overflow-wrap: anywhere; }
+.map-log b { font-weight: 800; }
+.map-comp { display: flex; gap: 8px; }
+.map-comp input { flex: 1; min-width: 0; }
+.map-comp .btn { flex: none; }
+.chat-head .t-btn { cursor: pointer; }
+
+/* kolom grid boleh menyusut, supaya layar sempit (320-360 px) tidak kepotong */
+.list, .chat, .page-in, .map-page { min-width: 0; }
+.conv-search .in, .searchbar .in { min-width: 0; }
+@media (max-width: 899px) {
+  .split, .shell { grid-template-columns: minmax(0, 1fr); }
+  .list-head h1 { font-size: 26px; }
+}
+.row > *, .field { min-width: 0; }
+input.in[type="date"], input.in[type="time"], input.in[type="datetime-local"] { min-width: 0; max-width: 100%; }
+@media (max-width: 420px) { .row { grid-template-columns: 1fr; } }
+@media (max-width: 899px) { .map-head .map-hint { display: none; } .chat-head .t-btn p { text-decoration: underline; text-decoration-style: dotted; } }
+
+.badge-ladder { list-style: none; margin: 10px 0 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.badge-ladder li { border: 2px solid var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; background: var(--paper); opacity: 0.55; display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.badge-ladder li.on { background: var(--amber); opacity: 1; }
+.badge-ladder small { font-size: 10px; font-weight: 500; }
+.vprof .badge-box { margin: 8px 0; }
+
+/* kartu rencana di chat: header berwarna, isi, lalu tombol RSVP */
+.plan > header { background: var(--coral); border-bottom: var(--bd); padding: 6px 14px; font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; gap: 10px; }
+.plan h3 { margin: 0; font-family: var(--font-head); font-size: 21px; line-height: 1.2; overflow-wrap: anywhere; }
+.plan .pb p { margin: 0; }
+.plan .pb .muted { margin-top: 2px; overflow-wrap: anywhere; }
+.plan > footer { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 0 14px 12px; }
+.plan > footer .who-go { margin: 2px 0 0; font-size: 12px; color: var(--ink-2); flex-basis: 100%; overflow-wrap: anywhere; }
+.plan-wrap { padding: 0 2px; }
+
+/* kartu badge */
+.bcard { border: var(--bd); border-radius: 16px; background: var(--cream); box-shadow: 0 4px 0 var(--ink); padding: 14px; margin: 10px 0 14px; }
+.bcard-top { display: flex; align-items: center; gap: 14px; }
+.bcard-top .medal { flex: none; filter: drop-shadow(0 3px 0 rgba(60, 61, 55, 0.35)); }
+.bcard-k { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.bcard h3 { margin: 0; font-family: var(--font-head); font-size: 24px; line-height: 1.15; }
+.bcard-top p { margin: 2px 0 0; font-size: 14px; }
+.bcard .bar { height: 14px; border: var(--bd); border-radius: 999px; background: var(--paper); margin: 12px 0 6px; overflow: hidden; }
+.bcard .bar i { display: block; height: 100%; background: repeating-linear-gradient(45deg, var(--amber) 0 8px, #E4AE55 8px 16px); border-right: 2px solid var(--ink); min-width: 4px; }
+.bcard > small { display: block; font-size: 13px; color: var(--ink-2); }
+.bladder { list-style: none; margin: 12px 0 0; padding: 12px 0 0; border-top: 2px dashed var(--ink); display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bladder li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; opacity: 0.6; }
+.bladder li.on { opacity: 1; }
+.bladder b { font-size: 13px; line-height: 1.2; }
+.bladder small { font-size: 11px; color: var(--ink-2); }
+.badge-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--amber); }
+.badge-chip .medal { flex: none; }
+@media (max-width: 420px) { .bcard h3 { font-size: 21px; } .bcard-top .medal { width: 68px; height: 68px; } }
+
+.vprof { display: block; }
+.vp-top { display: flex; gap: 16px; align-items: flex-start; }
+.vp-top > div:last-child { min-width: 0; }
+.vp-top h3 { margin: 0; }
+.vp-top p { margin: 4px 0; }
+.demo-banner{position:fixed;top:0;left:0;right:0;z-index:50;height:24px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 10px;text-align:center;font:700 12px var(--font);background:var(--cream);color:var(--ink);border-bottom:2px solid var(--ink)}
+body{padding-top:24px}
+.shell{height:calc(100vh - 24px);height:calc(100dvh - 24px)}
+.auth{min-height:calc(100dvh - 24px)}
+</style>
+  </head>
+  <body>
+    <div class="demo-banner">Mode demo, tanpa database. Login: demo / demo1234</div>
+    <div id="app"></div>
+    <noscript>SOLID butuh JavaScript aktif.</noscript>
+  <script>
+window.Avatar = (function () {
+  const SKINS = ['#F5D7BD', '#EBBE98', '#D9A074', '#B9794F', '#8D5A3B', '#5E3A26'];
+  const HAIR_COLORS = [
+    '#1F1F1C',
+    '#4A3326',
+    '#7A5230',
+    '#B8862F',
+    '#D96868',
+    '#7C9473',
+    '#ECDFCC',
+    '#3C5A8A',
+  ];
+  const CLOTH_COLORS = [
+    '#455C36',
+    '#7C9473',
+    '#D96868',
+    '#F8A41E',
+    '#ECDFCC',
+    '#3C3D37',
+    '#3C5A8A',
+    '#F7F7F3',
+  ];
+  const PANTS = ['#3C3D37', '#3C5A8A', '#8D7B5E', '#697565'];
+  const INK = '#3C3D37';
+
+  const OPTIONS = {
+    hairStyle: ['Botak', 'Pendek', 'Poni', 'Spike', 'Panjang', 'Kuncir', 'Keriting'],
+    face: ['Senyum', 'Datar', 'Nyengir', 'Kaget'],
+    outfit: ['Kaos', 'Hoodie', 'Almamater', 'Kemeja'],
+    acc: ['Polos', 'Kacamata', 'Topi', 'Headphone'],
+  };
+
+  const DEFAULT = {
+    skin: 1,
+    hairStyle: 1,
+    hairColor: 0,
+    face: 0,
+    outfit: 0,
+    outfitColor: 0,
+    pants: 0,
+    acc: 0,
+  };
+
+  function clampCfg(c) {
+    const o = Object.assign({}, DEFAULT, c || {});
+    const lim = {
+      skin: SKINS.length,
+      hairStyle: OPTIONS.hairStyle.length,
+      hairColor: HAIR_COLORS.length,
+      face: OPTIONS.face.length,
+      outfit: OPTIONS.outfit.length,
+      outfitColor: CLOTH_COLORS.length,
+      pants: PANTS.length,
+      acc: OPTIONS.acc.length,
+    };
+    for (const k in lim) {
+      const v = parseInt(o[k], 10);
+      o[k] = v >= 0 && v < lim[k] ? v : DEFAULT[k];
+    }
+    return o;
+  }
+
+  function random() {
+    const r = (n) => Math.floor(Math.random() * n);
+    return clampCfg({
+      skin: r(SKINS.length),
+      hairStyle: r(OPTIONS.hairStyle.length),
+      hairColor: r(HAIR_COLORS.length),
+      face: r(OPTIONS.face.length),
+      outfit: r(OPTIONS.outfit.length),
+      outfitColor: r(CLOTH_COLORS.length),
+      pants: r(PANTS.length),
+      acc: r(OPTIONS.acc.length),
+    });
+  }
+
+  const st = `stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
+
+  function hairBack(style, col) {
+    const f = `fill="${col}" ${st}`;
+    switch (style) {
+      case 4:
+        return `<rect x="33" y="14" width="54" height="52" rx="12" ${f}/>`;
+      case 5:
+        return `<rect x="80" y="18" width="15" height="26" rx="7" ${f}/>`;
+      default:
+        return '';
+    }
+  }
+
+  function hairFront(style, col) {
+    const f = `fill="${col}" ${st}`;
+    const cap = `<path d="M37 28 V20 Q37 7 60 7 Q83 7 83 20 V28 H78 V21 H42 V28 Z" ${f}/>`;
+    switch (style) {
+      case 1:
+        return cap;
+      case 2:
+        return cap + `<rect x="42" y="14" width="36" height="12" rx="3" ${f}/>`;
+      case 3:
+        return `<path d="M37 26 L39 8 L47 17 L53 2 L60 16 L67 2 L73 17 L81 8 L83 26 H78 V21 H42 V26 Z" ${f}/>`;
+      case 4:
+        return cap + `<rect x="42" y="14" width="36" height="9" rx="3" ${f}/>`;
+      case 5:
+        return cap;
+      case 6:
+        return `<g ${f}><circle cx="44" cy="17" r="10"/><circle cx="60" cy="11" r="11"/><circle cx="76" cy="17" r="10"/><circle cx="38" cy="29" r="6"/><circle cx="82" cy="29" r="6"/></g>`;
+      default:
+        return '';
+    }
+  }
+
+  function face(kind) {
+    const eye = `fill="${INK}"`;
+    const eyes = `<circle cx="50" cy="35" r="2.8" ${eye}/><circle cx="70" cy="35" r="2.8" ${eye}/>`;
+    const line = `fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"`;
+    switch (kind) {
+      case 1:
+        return eyes + `<path d="M53 47 H67" ${line}/>`;
+      case 2:
+        return (
+          eyes +
+          `<path d="M50 44 Q60 55 70 44 Z" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`
+        );
+      case 3:
+        return `<circle cx="50" cy="35" r="3.6" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="70" cy="35" r="3.6" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="50" cy="35" r="1.4" ${eye}/><circle cx="70" cy="35" r="1.4" ${eye}/><ellipse cx="60" cy="48" rx="3" ry="4" fill="${INK}"/>`;
+      default:
+        return eyes + `<path d="M52 44 Q60 51 68 44" ${line}/>`;
+    }
+  }
+
+  function acc(kind) {
+    switch (kind) {
+      case 1:
+        return `<g fill="none" stroke="${INK}" stroke-width="2.5"><rect x="42" y="29" width="15" height="12" rx="4"/><rect x="63" y="29" width="15" height="12" rx="4"/><path d="M57 34 H63"/></g>`;
+      case 2:
+        return `<path d="M37 24 Q37 6 60 6 Q83 6 83 24 Z" fill="${INK}" ${st}/><rect x="37" y="21" width="58" height="6" rx="3" fill="${INK}" ${st}/><path d="M58 8 H62" stroke="#D96868" stroke-width="4" stroke-linecap="round"/>`;
+      case 3:
+        return `<path d="M36 32 Q36 3 60 3 Q84 3 84 32" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><rect x="30" y="28" width="10" height="18" rx="4" fill="#D96868" ${st}/><rect x="80" y="28" width="10" height="18" rx="4" fill="#D96868" ${st}/>`;
+      default:
+        return '';
+    }
+  }
+
+  function body(cfg) {
+    const skin = SKINS[cfg.skin];
+    const cloth = CLOTH_COLORS[cfg.outfitColor];
+    const pants = PANTS[cfg.pants];
+    const f = (c) => `fill="${c}" ${st}`;
+    const light = cfg.outfitColor === 4 || cfg.outfitColor === 7 || cfg.outfitColor === 3;
+    const sleeveLong = cfg.outfit !== 0;
+    let s = '';
+    s += `<rect x="36" y="108" width="24" height="38" rx="5" ${f(pants)}/><rect x="60" y="108" width="24" height="38" rx="5" ${f(pants)}/>`;
+    s += `<rect x="35" y="140" width="25" height="10" rx="4" ${f('#F7F7F3')}/><rect x="60" y="140" width="25" height="10" rx="4" ${f('#F7F7F3')}/>`;
+    s += `<rect x="17" y="60" width="16" height="46" rx="6" ${f(skin)}/><rect x="87" y="60" width="16" height="46" rx="6" ${f(skin)}/>`;
+    const sh = sleeveLong ? 40 : 20;
+    s += `<rect x="17" y="60" width="16" height="${sh}" rx="6" ${f(cloth)}/><rect x="87" y="60" width="16" height="${sh}" rx="6" ${f(cloth)}/>`;
+    s += `<rect x="34" y="58" width="52" height="52" rx="6" ${f(cloth)}/>`;
+    const trim = light ? INK : '#F7F7F3';
+    if (cfg.outfit === 1) {
+      s += `<path d="M44 58 Q60 76 76 58" fill="${cloth}" ${st}/><path d="M54 70 V84 M66 70 V84" stroke="${trim}" stroke-width="2.5" stroke-linecap="round"/><rect x="46" y="92" width="28" height="12" rx="5" fill="none" stroke="${INK}" stroke-width="2"/>`;
+    } else if (cfg.outfit === 2) {
+      s += `<path d="M50 58 L60 80 L70 58 Z" fill="#F7F7F3" ${st}/><path d="M50 58 L44 82 L60 80 Z M70 58 L76 82 L60 80 Z" fill="${cloth}" ${st}/><path d="M60 80 V110" stroke="${INK}" stroke-width="2.5"/><rect x="68" y="88" width="12" height="9" rx="2" fill="#D96868" stroke="${INK}" stroke-width="2"/>`;
+    } else if (cfg.outfit === 3) {
+      s += `<path d="M48 58 L60 72 L72 58" fill="#F7F7F3" ${st}/><path d="M60 72 V110" stroke="${INK}" stroke-width="2"/><circle cx="60" cy="84" r="1.6" fill="${INK}"/><circle cx="60" cy="96" r="1.6" fill="${INK}"/>`;
+    } else {
+      s += `<path d="M50 58 Q60 66 70 58" fill="${skin}" ${st}/>`;
+    }
+    return s;
+  }
+
+  function svg(input, opts) {
+    const cfg = clampCfg(input);
+    const hair = HAIR_COLORS[cfg.hairColor];
+    const skin = SKINS[cfg.skin];
+    const headOnly = opts && opts.head;
+    const vb = headOnly ? '24 0 72 72' : '0 0 120 156';
+    let out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" aria-hidden="true">`;
+    out += hairBack(cfg.hairStyle, hair);
+    out += body(cfg);
+    out += `<rect x="38" y="10" width="44" height="44" rx="11" fill="${skin}" ${st}/>`;
+    out += hairFront(cfg.hairStyle, hair);
+    out += face(cfg.face);
+    out += acc(cfg.acc);
+    return out + '</svg>';
+  }
+
+  return { SKINS, HAIR_COLORS, CLOTH_COLORS, PANTS, OPTIONS, DEFAULT, clampCfg, random, svg };
+})();
+
+</script>
+<script>
+window.PLACES = [
+  {
+    key: 'kampus-pl',
+    name: 'Kampus Pondok Labu',
+    area: 'Fatmawati, Jakarta Selatan',
+    tags: ['dekat kampus', 'santai'],
+    note: 'Aman buat kenalan pertama: tinggal janjian di selasar atau kantin setelah kelas.',
+    color: '#CFE5C6',
+    q: 'UPN Veteran Jakarta Pondok Labu',
+  },
+  {
+    key: 'blok-m',
+    name: 'Blok M',
+    area: 'Kebayoran Baru, Jakarta Selatan',
+    tags: ['makan', 'nongkrong'],
+    note: 'Banyak pilihan tempat makan dan kopi, akses MRT dan bus langsung.',
+    color: '#F3CFC9',
+    q: 'Blok M Jakarta Selatan',
+  },
+  {
+    key: 'one-bell-park',
+    name: 'One Bell Park',
+    area: 'Cilandak, Jakarta Selatan',
+    tags: ['nongkrong', 'ngobrol'],
+    note: 'Area Cilandak, masih sekitaran kampus Pondok Labu.',
+    color: '#F2DEB4',
+    q: 'One Bell Park Cilandak',
+  },
+  {
+    key: 'citos',
+    name: 'Cilandak Town Square',
+    area: 'Cilandak, Jakarta Selatan',
+    tags: ['makan', 'nongkrong'],
+    note: 'Biasa disebut Citos, di sepanjang Jl. TB Simatupang.',
+    color: '#F6E7B8',
+    q: 'Cilandak Town Square',
+  },
+  {
+    key: 'pim',
+    name: 'Pondok Indah Mall',
+    area: 'Pondok Indah, Jakarta Selatan',
+    tags: ['mall', 'makan'],
+    note: 'Cocok kalau rencananya jalan bareng satu sore penuh.',
+    color: '#D3DAD0',
+    q: 'Pondok Indah Mall',
+  },
+  {
+    key: 'kampus-limo',
+    name: 'Kampus Limo',
+    area: 'Limo, Depok',
+    tags: ['dekat kampus'],
+    note: 'Buat anak fakultas yang kelasnya di Limo.',
+    color: '#E6E0D4',
+    q: 'UPN Veteran Jakarta Kampus Limo',
+  },
+];
+
+window.PLACES.mapUrl = function (p) {
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.q);
+};
+
+</script>
+<script>
+// Renderer 3D tanpa library: kotak-kotak diproyeksikan ke canvas 2D dan diurutkan dari yang terjauh.
+window.Room3D = (function () {
+  const A = window.Avatar;
+  const HALF = 7.5; // setengah lebar lantai, tema bisa menimpanya lewat `half`
+  const EMOTE_DUR = { wave: 2.6, dance: 3.2, jump: 0.8, eat: 4, read: 5, play: 3.5 };
+  const LIGHT = norm([0.35, 0.85, 0.4]);
+
+  function norm(v) {
+    const l = Math.hypot(v[0], v[1], v[2]) || 1;
+    return [v[0] / l, v[1] / l, v[2] / l];
+  }
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0],
+  ];
+
+  function shade(hex, f) {
+    const n = parseInt(hex.slice(1), 16);
+    const c = (k) => Math.max(0, Math.min(255, Math.round(((n >> k) & 255) * f)));
+    return 'rgb(' + c(16) + ',' + c(8) + ',' + c(0) + ')';
+  }
+
+  // Sisi kotak: indeks sudut dan normal lokal.
+  const FACES = [
+    [
+      [0, 1, 2, 3],
+      [0, 0, 1],
+    ],
+    [
+      [5, 4, 7, 6],
+      [0, 0, -1],
+    ],
+    [
+      [4, 0, 3, 7],
+      [-1, 0, 0],
+    ],
+    [
+      [1, 5, 6, 2],
+      [1, 0, 0],
+    ],
+    [
+      [4, 5, 1, 0],
+      [0, 1, 0],
+    ],
+    [
+      [3, 2, 6, 7],
+      [0, -1, 0],
+    ],
+  ];
+
+  function create(canvas, hooks) {
+    const ctx = canvas.getContext('2d');
+    const S = {
+      actors: new Map(),
+      bubbles: {},
+      yaw: 0.7,
+      pitch: 0.62,
+      dist: 15,
+      W: 0,
+      H: 0,
+      dpr: 1,
+      cx: 0,
+      cz: 0,
+      theme: 'upnvj',
+      target: null,
+      keys: {},
+      raf: 0,
+      last: 0,
+      time: 0,
+      selfId: null,
+    };
+
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      S.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      S.W = Math.max(1, r.width);
+      S.H = Math.max(1, r.height);
+      canvas.width = S.W * S.dpr;
+      canvas.height = S.H * S.dpr;
+      ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+      S.dist = S.W < S.H ? 19 : 15;
+    }
+
+    function camera() {
+      const c = [S.cx, 1, S.cz];
+      const pos = [
+        c[0] + S.dist * Math.sin(S.yaw) * Math.cos(S.pitch),
+        c[1] + S.dist * Math.sin(S.pitch),
+        c[2] + S.dist * Math.cos(S.yaw) * Math.cos(S.pitch),
+      ];
+      const f = norm(sub(c, pos));
+      const right = norm(cross(f, [0, 1, 0]));
+      const up = cross(right, f);
+      return { pos, f, right, up, focal: Math.min(S.W * 1.15, S.H * 1.25) };
+    }
+
+    function proj(cam, p) {
+      const d = sub(p, cam.pos);
+      const z = dot(d, cam.f);
+      const k = cam.focal / Math.max(z, 0.1);
+      return [S.W / 2 + dot(d, cam.right) * k, S.H / 2 - dot(d, cam.up) * k, z];
+    }
+
+    // Titik di lantai (y = 0) tempat sinar dari layar menyentuh.
+    function unproject(cam, sx, sy) {
+      const dir = [
+        cam.f[0] +
+          cam.right[0] * ((sx - S.W / 2) / cam.focal) -
+          cam.up[0] * ((sy - S.H / 2) / cam.focal),
+        cam.f[1] +
+          cam.right[1] * ((sx - S.W / 2) / cam.focal) -
+          cam.up[1] * ((sy - S.H / 2) / cam.focal),
+        cam.f[2] +
+          cam.right[2] * ((sx - S.W / 2) / cam.focal) -
+          cam.up[2] * ((sy - S.H / 2) / cam.focal),
+      ];
+      if (dir[1] >= -0.001) return null;
+      const t = -cam.pos[1] / dir[1];
+      return [cam.pos[0] + dir[0] * t, cam.pos[2] + dir[2] * t];
+    }
+
+    /* pembangun bentuk */
+    function boxCorners(cx, cy, cz, w, h, d) {
+      const x = w / 2,
+        y = h / 2,
+        z = d / 2;
+      return [
+        [-x, y, z],
+        [x, y, z],
+        [x, -y, z],
+        [-x, -y, z],
+        [-x, y, -z],
+        [x, y, -z],
+        [x, -y, -z],
+        [-x, -y, -z],
+      ].map((p) => [p[0] + cx, p[1] + cy, p[2] + cz]);
+    }
+
+    function makeXform(a, ox, oy, oz) {
+      const s = Math.sin(a.ry),
+        c = Math.cos(a.ry);
+      return (p) => [p[0] * c + p[2] * s + ox, p[1] + oy, -p[0] * s + p[2] * c + oz];
+    }
+
+    function rotX(p, pivot, ang) {
+      const s = Math.sin(ang),
+        c = Math.cos(ang);
+      const y = p[1] - pivot[1],
+        z = p[2] - pivot[2];
+      return [p[0], pivot[1] + y * c - z * s, pivot[2] + y * s + z * c];
+    }
+
+    function pushBox(list, xf, color, cx, cy, cz, w, h, d, swing) {
+      let pts = boxCorners(cx, cy, cz, w, h, d);
+      if (swing) pts = pts.map((p) => rotX(p, swing.pivot, swing.ang));
+      const world = pts.map(xf);
+      FACES.forEach((f) => {
+        const q = f[0].map((i) => world[i]);
+        // Alas tipis (jalan, lapangan, penanda) digambar lebih dulu dari semua benda, jadi avatar tidak tertutup.
+        const ground = h <= 0.07 && !swing;
+        list.push({ q: q, color: color, kind: 'box', ground: ground, level: cy + h / 2, thin: d <= 0.12 && w > 0.1 });
+      });
+    }
+
+    // Kotak datar di permukaan depan (z+) badan atau kepala, untuk detail wajah dan baju.
+    function pushFlat(list, xf, color, cx, cy, cz, w, h, bias) {
+      const x = w / 2,
+        y = h / 2;
+      const q = [
+        [-x, y],
+        [x, y],
+        [x, -y],
+        [-x, -y],
+      ].map((p) => xf([p[0] + cx, p[1] + cy, cz]));
+      list.push({ q: q, color: color, kind: 'flat', bias: bias || 0.02 });
+    }
+
+    function buildActor(a, list) {
+      const cfg = A.clampCfg(a.cfg);
+      const skin = A.SKINS[cfg.skin],
+        hair = A.HAIR_COLORS[cfg.hairColor],
+        cloth = A.CLOTH_COLORS[cfg.outfitColor],
+        pants = A.PANTS[cfg.pants];
+      const em = a.emote && S.time - a.emote.start < a.emote.dur ? a.emote : null;
+      const et = em ? S.time - em.start : 0;
+      let lift = 0,
+        wig = 0,
+        armL = null,
+        armR = null;
+      if (em && em.type === 'wave') {
+        armR = -2.7 + Math.sin(et * 10) * 0.4;
+      }
+      if (em && em.type === 'dance') {
+        lift = Math.abs(Math.sin(et * 8)) * 0.14;
+        wig = Math.sin(et * 8) * 0.4;
+        armL = -2.4 + Math.sin(et * 8) * 0.6;
+        armR = -2.4 - Math.sin(et * 8) * 0.6;
+      }
+      if (em && em.type === 'eat') armR = -1.9 + Math.sin(et * 5) * 0.35;
+      if (em && em.type === 'read') armL = armR = -1.2;
+      if (em && em.type === 'play') {
+        lift = Math.abs(Math.sin(et * 6)) * 0.25;
+        armL = -2.2 + Math.sin(et * 6) * 0.7;
+        armR = -2.2 - Math.sin(et * 6) * 0.7;
+      }
+      if (em && em.type === 'jump') {
+        lift = 1.1 * Math.max(0, Math.sin((Math.PI * et) / em.dur));
+        armL = armR = -2.6;
+      }
+      const xf = makeXform({ ry: a.ry + wig }, a.x, lift, a.z);
+      const sw = a.moving ? Math.sin(S.time * 9 + a.phase) * 0.7 : 0;
+      const longSleeve = cfg.outfit !== 0;
+      const trim = '#F7F7F3';
+
+      [
+        [-0.2, sw],
+        [0.2, -sw],
+      ].forEach((l) => {
+        const piv = [l[0], 0.85, 0];
+        pushBox(list, xf, pants, l[0], 0.42, 0, 0.38, 0.85, 0.4, { pivot: piv, ang: l[1] });
+        pushBox(list, xf, '#F7F7F3', l[0], 0.08, 0.04, 0.4, 0.16, 0.46, { pivot: piv, ang: l[1] });
+      });
+      pushBox(list, xf, cloth, 0, 1.3, 0, 0.8, 0.9, 0.42);
+      [
+        [-0.55, armL == null ? -sw : armL],
+        [0.55, armR == null ? sw : armR],
+      ].forEach((l) => {
+        const piv = [l[0], 1.7, 0];
+        pushBox(list, xf, skin, l[0], 1.3, 0, 0.28, 0.8, 0.3, { pivot: piv, ang: l[1] });
+        pushBox(
+          list,
+          xf,
+          cloth,
+          l[0],
+          longSleeve ? 1.3 : 1.55,
+          0,
+          0.3,
+          longSleeve ? 0.8 : 0.32,
+          0.32,
+          { pivot: piv, ang: l[1] },
+        );
+      });
+      if (cfg.outfit === 1) pushBox(list, xf, cloth, 0, 1.75, -0.2, 0.6, 0.22, 0.22);
+      if (cfg.outfit === 2) {
+        pushFlat(list, xf, trim, 0, 1.5, 0.215, 0.2, 0.4, 0.03);
+        pushFlat(list, xf, '#D96868', 0.22, 1.25, 0.215, 0.16, 0.12, 0.03);
+      }
+      if (cfg.outfit === 3) pushFlat(list, xf, trim, 0, 1.62, 0.215, 0.3, 0.14, 0.03);
+      if (cfg.outfit === 1) {
+        pushFlat(list, xf, trim, -0.08, 1.45, 0.215, 0.03, 0.22, 0.03);
+        pushFlat(list, xf, trim, 0.08, 1.45, 0.215, 0.03, 0.22, 0.03);
+      }
+
+      const hy = 2.15;
+      pushBox(list, xf, skin, 0, hy, 0, 0.7, 0.7, 0.7);
+      const hs = cfg.hairStyle;
+      if (hs >= 1 && hs !== 6 && hs !== 7) {
+        pushBox(list, xf, hair, 0, hy + 0.34, 0, 0.74, 0.16, 0.74);
+        pushBox(list, xf, hair, 0, hy + 0.05, -0.33, 0.74, 0.62, 0.1);
+        pushBox(list, xf, hair, -0.34, hy + 0.2, 0, 0.08, 0.3, 0.72);
+        pushBox(list, xf, hair, 0.34, hy + 0.2, 0, 0.08, 0.3, 0.72);
+      }
+      if (hs === 2) pushBox(list, xf, hair, 0, hy + 0.24, 0.33, 0.74, 0.2, 0.1);
+      if (hs === 3)
+        [-0.22, 0, 0.22].forEach((x, i) =>
+          pushBox(list, xf, hair, x, hy + 0.55 + (i === 1 ? 0.08 : 0), 0, 0.16, 0.26, 0.16),
+        );
+      if (hs === 4) {
+        pushBox(list, xf, hair, 0, hy - 0.3, -0.33, 0.8, 0.95, 0.12);
+        pushBox(list, xf, hair, -0.38, hy - 0.1, -0.1, 0.1, 0.55, 0.5);
+        pushBox(list, xf, hair, 0.38, hy - 0.1, -0.1, 0.1, 0.55, 0.5);
+      }
+      if (hs === 5) pushBox(list, xf, hair, 0, hy - 0.05, -0.5, 0.2, 0.5, 0.2);
+      if (hs === 6) {
+        pushBox(list, xf, hair, 0, hy + 0.4, 0, 0.9, 0.3, 0.9);
+        pushBox(list, xf, hair, 0, hy + 0.05, -0.36, 0.86, 0.6, 0.16);
+        pushBox(list, xf, hair, -0.4, hy + 0.2, 0, 0.14, 0.4, 0.74);
+        pushBox(list, xf, hair, 0.4, hy + 0.2, 0, 0.14, 0.4, 0.74);
+      }
+      if (hs === 7) {
+        pushBox(list, xf, hair, 0, hy + 0.36, 0, 0.8, 0.2, 0.8);
+        pushBox(list, xf, hair, 0, hy + 0.2, 0.37, 0.8, 0.22, 0.08);
+        pushBox(list, xf, hair, 0, hy - 0.05, -0.37, 0.8, 0.8, 0.12);
+        pushBox(list, xf, hair, -0.38, hy - 0.05, 0, 0.12, 0.8, 0.72);
+        pushBox(list, xf, hair, 0.38, hy - 0.05, 0, 0.12, 0.8, 0.72);
+        pushBox(list, xf, hair, 0, 1.78, 0.02, 0.9, 0.28, 0.62);
+      }
+
+      const f = cfg.face,
+        ink = '#3C3D37';
+      if (f === 3) {
+        pushFlat(list, xf, '#fff', -0.15, hy + 0.06, 0.355, 0.13, 0.13, 0.03);
+        pushFlat(list, xf, '#fff', 0.15, hy + 0.06, 0.355, 0.13, 0.13, 0.03);
+        pushFlat(list, xf, ink, -0.15, hy + 0.06, 0.355, 0.06, 0.06, 0.04);
+        pushFlat(list, xf, ink, 0.15, hy + 0.06, 0.355, 0.06, 0.06, 0.04);
+        pushFlat(list, xf, ink, 0, hy - 0.17, 0.355, 0.1, 0.14, 0.03);
+      } else {
+        pushFlat(list, xf, ink, -0.15, hy + 0.06, 0.355, 0.09, 0.1, 0.03);
+        pushFlat(list, xf, ink, 0.15, hy + 0.06, 0.355, 0.09, 0.1, 0.03);
+        if (f === 1) pushFlat(list, xf, ink, 0, hy - 0.16, 0.355, 0.26, 0.04, 0.03);
+        else if (f === 2) pushFlat(list, xf, '#fff', 0, hy - 0.15, 0.355, 0.3, 0.12, 0.03);
+        else {
+          pushFlat(list, xf, ink, 0, hy - 0.17, 0.355, 0.24, 0.04, 0.03);
+          pushFlat(list, xf, ink, -0.14, hy - 0.14, 0.355, 0.05, 0.05, 0.03);
+          pushFlat(list, xf, ink, 0.14, hy - 0.14, 0.355, 0.05, 0.05, 0.03);
+        }
+      }
+      const ac = cfg.acc;
+      if (ac === 1) {
+        pushFlat(list, xf, ink, -0.15, hy + 0.06, 0.36, 0.22, 0.04, 0.05);
+        pushFlat(list, xf, ink, 0.15, hy + 0.06, 0.36, 0.22, 0.04, 0.05);
+        pushFlat(list, xf, 'rgba(60,61,55,.35)', -0.15, hy + 0.06, 0.36, 0.2, 0.18, 0.045);
+        pushFlat(list, xf, 'rgba(60,61,55,.35)', 0.15, hy + 0.06, 0.36, 0.2, 0.18, 0.045);
+      }
+      if (ac === 2) {
+        pushBox(list, xf, ink, 0, hy + 0.4, 0, 0.78, 0.2, 0.78);
+        pushBox(list, xf, ink, 0, hy + 0.32, 0.5, 0.78, 0.05, 0.36);
+      }
+      if (ac === 3) {
+        pushBox(list, xf, '#D96868', -0.42, hy, 0, 0.12, 0.34, 0.34);
+        pushBox(list, xf, '#D96868', 0.42, hy, 0, 0.12, 0.34, 0.34);
+        pushBox(list, xf, ink, 0, hy + 0.4, 0, 0.9, 0.07, 0.12);
+      }
+    }
+
+    // gedung kampus: dinding, jendela, pintu, tangga, dan papan nama
+    function gedung(L, O) {
+    const first = L.length;
+    // gedung: dinding, jendela, pintu, tangga
+    pushBox(L, O, '#EFE6D2', 0, 1.5, 0, 14, 3, 1.2);
+    pushBox(L, O, '#2F4A7D', 0, 3.1, 0, 14.4, 0.25, 1.5);
+    [-5.8, -3.6, -1.4, 1.4, 3.6, 5.8].forEach((x) =>
+      pushBox(L, O, '#9CC7DD', x, 1.9, 0.62, 1.1, 0.9, 0.06),
+    );
+    pushBox(L, O, '#7A5B3C', 0, 0.9, 0.62, 1.6, 1.8, 0.08);
+    pushBox(L, O, '#D8D2C4', 0, 0.08, 1.15, 3.2, 0.16, 0.7);
+    // papan nama UPNVJ dari kotak kecil
+    const FONT = {
+      U: ['10001', '10001', '10001', '10001', '01110'],
+      P: ['11110', '10001', '11110', '10000', '10000'],
+      N: ['10001', '11001', '10101', '10011', '10001'],
+      V: ['10001', '10001', '10001', '01010', '00100'],
+      J: ['00111', '00010', '00010', '10010', '01100'],
+    };
+    const cell = 0.15;
+    'UPNVJ'.split('').forEach((ch, k) => {
+      const mid = -2.24 + k * 1.12;
+      const left = mid - 2.5 * cell;
+      pushBox(L, O, '#2F4A7D', mid, 4.2, 0.55, 1.12, 1.2, 0.1);
+      FONT[ch].forEach((row, j) =>
+        row.split('').forEach((on, i) => {
+          if (on === '1')
+            pushBox(
+              L,
+              O,
+              '#F2C94C',
+              left + i * cell + cell / 2,
+              4.5 - j * cell,
+              0.68,
+              cell * 0.92,
+              cell * 0.92,
+              0.1,
+            );
+        }),
+      );
+    });
+    // Pintu, jendela, dan papan nama menempel di dinding. Tanpa dorongan ini, dinding yang pusatnya lebih dekat
+    // ke kamera digambar belakangan dan menutupinya, jadi pintu tidak kelihatan.
+    for (let i = first; i < L.length; i++) if (L[i].thin) L[i].decal = 2;
+    }
+
+    const THEMES = {
+      upnvj: {
+        label: 'UPNVJ',
+        floorA: '#D6D3C8',
+        floorB: '#CBC8BC',
+        bg: '#CFE3F0',
+        colliders: [
+          [0, -6.8, 7, 0.6],
+          [5.6, -4.6, 0.25, 0.25],
+          [-6.3, -3, 0.5, 0.5],
+          [6.5, 2.5, 0.5, 0.5],
+          [-6.4, 4.5, 0.5, 0.5],
+          [-3.5, 2, 1, 0.35],
+          [3.5, -1.5, 1, 0.35],
+        ],
+        build(L, X) {
+          const O = X(0, -6.8);
+          gedung(L, O);
+          // tiang bendera merah putih
+          const F = X(5.6, -4.6);
+          pushBox(L, F, '#B8B8B8', 0, 2, 0, 0.08, 4, 0.08);
+          pushBox(L, F, '#D32F2F', 0.5, 3.75, 0, 0.9, 0.28, 0.04);
+          pushBox(L, F, '#FFFFFF', 0.5, 3.47, 0, 0.9, 0.28, 0.04);
+          // pohon
+          [
+            [-6.3, -3],
+            [6.5, 2.5],
+            [-6.4, 4.5],
+          ].forEach((p) => {
+            pushBox(L, X(p[0], p[1]), '#8A6E55', 0, 0.6, 0, 0.5, 1.2, 0.5);
+            pushBox(L, X(p[0], p[1]), '#455C36', 0, 1.7, 0, 1.6, 1.0, 1.6);
+            pushBox(L, X(p[0], p[1]), '#5E8049', 0, 2.5, 0, 1.0, 0.8, 1.0);
+          });
+          // bangku
+          [
+            [-3.5, 2],
+            [3.5, -1.5],
+          ].forEach((p) => {
+            pushBox(L, X(p[0], p[1]), '#ECDFCC', 0, 0.5, 0, 2, 0.14, 0.7);
+            [-0.8, 0.8].forEach((x) =>
+              pushBox(L, X(p[0] + x, p[1]), '#8A6E55', 0, 0.22, 0, 0.14, 0.44, 0.5),
+            );
+          });
+          // jalur paving ke pintu
+          pushBox(L, X(0, -3.5), '#B9B5A6', 0, 0.02, 0, 2.2, 0.04, 5);
+        },
+      },
+      lobi: {
+        label: 'Lobi',
+        floorA: '#E8EAE6',
+        floorB: '#DDE0D8',
+        bg: '#DDE8EC',
+        colliders: [
+          [-6, -6, 0.5, 0.5],
+          [6, -6, 0.5, 0.5],
+          [-6, 6, 0.5, 0.5],
+          [6, 6, 0.5, 0.5],
+          [0, -6.4, 2.2, 0.6],
+          [-6.4, 0, 0.45, 1.6],
+          [6.4, 0, 0.45, 1.6],
+        ],
+        build(L, X) {
+          [
+            [-6, -6],
+            [6, -6],
+            [-6, 6],
+            [6, 6],
+          ].forEach((p) => {
+            pushBox(L, X(p[0], p[1]), '#8A6E55', 0, 0.3, 0, 0.7, 0.6, 0.7);
+            pushBox(L, X(p[0], p[1]), '#455C36', 0, 1.0, 0, 1.0, 0.9, 1.0);
+            pushBox(L, X(p[0], p[1]), '#7C9473', 0, 1.65, 0, 0.6, 0.5, 0.6);
+          });
+          pushBox(L, X(0, -6.4), '#ECDFCC', 0, 0.45, 0, 4.4, 0.18, 1.2);
+          [-1.9, 1.9].forEach((x) => pushBox(L, X(x, -6.4), '#3C3D37', 0, 0.2, 0, 0.2, 0.4, 0.9));
+          pushBox(L, X(-6.4, 0), '#D49837', 0, 0.3, 0, 0.9, 0.6, 3.2);
+          pushBox(L, X(6.4, 0), '#D49837', 0, 0.3, 0, 0.9, 0.6, 3.2);
+        },
+      },
+      taman: {
+        label: 'Taman',
+        floorA: '#A9C49A',
+        floorB: '#9CB88D',
+        bg: '#CFE3EA',
+        colliders: [
+          [-6, -5, 0.5, 0.5],
+          [6, -5, 0.5, 0.5],
+          [-6.3, 3, 0.5, 0.5],
+          [6.3, 4, 0.5, 0.5],
+          [-2, -6.4, 0.5, 0.5],
+          [3, -6.2, 0.5, 0.5],
+          [4, -1, 1, 0.4],
+        ],
+        build(L, X) {
+          [
+            [-6, -5],
+            [6, -5],
+            [-6.3, 3],
+            [6.3, 4],
+            [-2, -6.4],
+            [3, -6.2],
+          ].forEach((p) => {
+            pushBox(L, X(p[0], p[1]), '#8A6E55', 0, 0.6, 0, 0.5, 1.2, 0.5);
+            pushBox(L, X(p[0], p[1]), '#455C36', 0, 1.7, 0, 1.6, 1.0, 1.6);
+            pushBox(L, X(p[0], p[1]), '#5E8049', 0, 2.5, 0, 1.0, 0.8, 1.0);
+          });
+          pushBox(L, X(-3, -2), '#D96868', 0, 0.02, 0, 2.6, 0.04, 2.0);
+          pushBox(L, X(-3, -2), '#ECDFCC', 0, 0.045, 0, 1.2, 0.02, 0.9);
+          pushBox(L, X(4, -1), '#ECDFCC', 0, 0.5, 0, 2, 0.14, 0.7);
+          [-0.8, 0.8].forEach((x) =>
+            pushBox(L, X(4 + x, -1), '#8A6E55', 0, 0.22, 0, 0.14, 0.44, 0.5),
+          );
+        },
+      },
+      kantin: {
+        label: 'Kantin',
+        floorA: '#EAD9B8',
+        floorB: '#E0CBA3',
+        bg: '#E8D8BE',
+        colliders: [
+          [-3, -2, 0.9, 0.9],
+          [3, -2, 0.9, 0.9],
+          [-3, 2.5, 0.9, 0.9],
+          [3, 2.5, 0.9, 0.9],
+          [0, -6.6, 4, 0.6],
+        ],
+        build(L, X) {
+          [
+            [-3, -2],
+            [3, -2],
+            [-3, 2.5],
+            [3, 2.5],
+          ].forEach((p) => {
+            pushBox(L, X(p[0], p[1]), '#3C3D37', 0, 0.35, 0, 0.3, 0.7, 0.3);
+            pushBox(L, X(p[0], p[1]), '#ECDFCC', 0, 0.75, 0, 1.7, 0.1, 1.7);
+            [-1.4, 1.4].forEach((o) =>
+              pushBox(L, X(p[0] + o, p[1]), '#D49837', 0, 0.25, 0, 0.5, 0.5, 0.5),
+            );
+          });
+          pushBox(L, X(0, -6.6), '#D96868', 0, 0.5, 0, 8, 1.0, 1.0);
+          pushBox(L, X(0, -6.6), '#D49837', 0, 1.05, 0, 8.2, 0.1, 1.2);
+          [-2.5, 0, 2.5].forEach((x) =>
+            pushBox(L, X(x, -6.6), '#455C36', 0, 1.35, 0.1, 0.5, 0.5, 0.5),
+          );
+        },
+      },
+      kampus: {
+        label: 'Kampus',
+        half: 16,
+        floorA: '#C9D8B8',
+        floorB: '#BFD0AE',
+        bg: '#CFE3F0',
+        colliders: [
+          [0, -13.5, 7, 0.6],
+          [-10, -3, 2.5, 1.2],
+          [10, -3, 2.5, 1.5],
+          [6.5, -9.5, 0.25, 0.25],
+          [-14, -8, 0.5, 0.5],
+          [14, -8, 0.5, 0.5],
+          [-14, 4, 0.5, 0.5],
+          [14, 4, 0.5, 0.5],
+          [-13, 13, 0.5, 0.5],
+          [13, 13, 0.5, 0.5],
+        ],
+        spots: [
+          { key: 'kantin', x: -9, z: 1.8, r: 3, label: 'Makan di kantin', emote: 'eat' },
+          { key: 'perpus', x: 10, z: 0.8, r: 3, label: 'Baca di perpustakaan', emote: 'read' },
+          { key: 'lapangan', x: 0, z: 8, r: 4, label: 'Main bola di lapangan', emote: 'play' },
+          { key: 'taman', x: -10, z: 10.5, r: 3, label: 'Joget di taman', emote: 'dance' },
+        ],
+        build(L, X) {
+          gedung(L, X(0, -13.5));
+          // jalur paving dari pintu ke tengah kampus
+          pushBox(L, X(0, -6), '#B9B5A6', 0, 0.02, 0, 2.4, 0.04, 14);
+          pushBox(L, X(0, 1), '#B9B5A6', 0, 0.02, 0, 22, 0.04, 2);
+          // tiang bendera
+          const F = X(6.5, -9.5);
+          pushBox(L, F, '#B8B8B8', 0, 2, 0, 0.08, 4, 0.08);
+          pushBox(L, F, '#D32F2F', 0.5, 3.75, 0, 0.9, 0.28, 0.04);
+          pushBox(L, F, '#FFFFFF', 0.5, 3.47, 0, 0.9, 0.28, 0.04);
+          // kantin
+          const K = X(-10, -3);
+          pushBox(L, K, '#D96868', 0, 0.6, 0, 5, 1.2, 2.4);
+          pushBox(L, K, '#D49837', 0, 1.35, 0.5, 5.4, 0.2, 2.2);
+          [-1.6, 0, 1.6].forEach((x) => pushBox(L, K, '#ECDFCC', x, 0.9, 1.22, 1, 0.5, 0.05));
+          [-10, -7.5].forEach((x) => {
+            pushBox(L, X(x, 1), '#ECDFCC', 0, 0.7, 0, 1.4, 0.1, 1);
+            pushBox(L, X(x, 1), '#8A6E55', 0, 0.35, 0, 0.12, 0.7, 0.12);
+          });
+          // perpustakaan
+          const P = X(10, -3);
+          pushBox(L, P, '#ECDFCC', 0, 1.2, 0, 5, 2.4, 3);
+          pushBox(L, P, '#455C36', 0, 2.55, 0, 5.4, 0.3, 3.4);
+          pushBox(L, P, '#7A5B3C', 0, 0.8, 1.52, 1, 1.6, 0.06);
+          [-1.7, 1.7].forEach((x) => pushBox(L, P, '#9CC7DD', x, 1.4, 1.52, 0.9, 0.8, 0.05));
+          // lapangan: alas hijau, garis, dua gawang
+          pushBox(L, X(0, 8), '#6F9A5B', 0, 0.02, 0, 10, 0.04, 8);
+          pushBox(L, X(0, 8), '#F7F7F3', 0, 0.045, 0, 0.12, 0.02, 8);
+          [4.2, 11.8].forEach((z) => {
+            pushBox(L, X(-1.2, z), '#F7F7F3', 0, 0.6, 0, 0.1, 1.2, 0.1);
+            pushBox(L, X(1.2, z), '#F7F7F3', 0, 0.6, 0, 0.1, 1.2, 0.1);
+            pushBox(L, X(0, z), '#F7F7F3', 0, 1.2, 0, 2.5, 0.1, 0.1);
+          });
+          // taman: bangku dan pohon
+          [
+            [-10, 10.5],
+            [10, 10.5],
+          ].forEach((p) => {
+            pushBox(L, X(p[0], p[1]), '#ECDFCC', 0, 0.5, 0, 2, 0.14, 0.7);
+            [-0.8, 0.8].forEach((x) =>
+              pushBox(L, X(p[0] + x, p[1]), '#8A6E55', 0, 0.22, 0, 0.14, 0.44, 0.5),
+            );
+          });
+          [
+            [-14, -8],
+            [14, -8],
+            [-14, 4],
+            [14, 4],
+            [-13, 13],
+            [13, 13],
+          ].forEach((p) => {
+            pushBox(L, X(p[0], p[1]), '#8A6E55', 0, 0.6, 0, 0.5, 1.2, 0.5);
+            pushBox(L, X(p[0], p[1]), '#455C36', 0, 1.7, 0, 1.6, 1.0, 1.6);
+            pushBox(L, X(p[0], p[1]), '#5E8049', 0, 2.5, 0, 1.0, 0.8, 1.0);
+          });
+          // penanda tempat aktivitas
+          [
+            [-9, 1.8],
+            [10, 0.8],
+            [0, 8],
+            [-10, 10.5],
+          ].forEach((p) => pushBox(L, X(p[0], p[1]), '#F2C94C', 0, 0.03, 0, 1.4, 0.06, 1.4));
+        },
+      },
+    };
+
+    const half = () => THEMES[S.theme].half || HALF;
+
+    function blocked(x, z) {
+      return THEMES[S.theme].colliders.some(
+        (c) => Math.abs(x - c[0]) < c[2] + 0.35 && Math.abs(z - c[1]) < c[3] + 0.35,
+      );
+    }
+
+    function buildProps(list) {
+      THEMES[S.theme].build(list, (x, z) => makeXform({ ry: 0 }, x, 0, z));
+    }
+
+    /* gambar */
+    function drawFloor(cam) {
+      const h = Math.ceil(half());
+      for (let i = -h; i < h; i++) {
+        for (let j = -h; j < h; j++) {
+          // Map kampus berisi 32x32 petak, jadi seluruh lantai digambar supaya tidak ada yang hilang.
+          if (Math.abs(i - S.cx) > 40 || Math.abs(j - S.cz) > 40) continue;
+          const a = proj(cam, [i, 0, j]),
+            b = proj(cam, [i + 1, 0, j]),
+            c = proj(cam, [i + 1, 0, j + 1]),
+            d = proj(cam, [i, 0, j + 1]);
+          if (a[2] < 0.2 || b[2] < 0.2 || c[2] < 0.2 || d[2] < 0.2) continue;
+          ctx.beginPath();
+          ctx.moveTo(a[0], a[1]);
+          ctx.lineTo(b[0], b[1]);
+          ctx.lineTo(c[0], c[1]);
+          ctx.lineTo(d[0], d[1]);
+          ctx.closePath();
+          ctx.fillStyle = (i + j) & 1 ? THEMES[S.theme].floorB : THEMES[S.theme].floorA;
+          ctx.fill();
+        }
+      }
+      const e = [
+        [-h, -h],
+        [h, -h],
+        [h, h],
+        [-h, h],
+      ].map((p) => proj(cam, [p[0], 0, p[1]]));
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#3C3D37';
+      ctx.beginPath();
+      e.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    function drawFaces(cam, faces) {
+      faces.forEach((f) => {
+        const c = [0, 0, 0];
+        f.q.forEach((p) => {
+          c[0] += p[0] / 4;
+          c[1] += p[1] / 4;
+          c[2] += p[2] / 4;
+        });
+        const n = norm(cross(sub(f.q[1], f.q[0]), sub(f.q[2], f.q[1]))).map((v) => -v);
+        f.n = n;
+        const toCam = sub(cam.pos, c);
+        f.visible = dot(n, toCam) > 0;
+        f.depth = Math.hypot(toCam[0], toCam[1], toCam[2]) - (f.kind === 'flat' ? f.bias * 10 : 0) - (f.decal || 0);
+      });
+      faces
+        .filter((f) => f.visible)
+        .sort((a, b) => {
+          if (a.ground !== b.ground) return a.ground ? -1 : 1;
+          if (a.ground && a.level !== b.level) return a.level - b.level;
+          return b.depth - a.depth;
+        })
+        .forEach((f) => {
+          const pts = f.q.map((p) => proj(cam, p));
+          if (pts.some((p) => p[2] < 0.2)) return;
+          const lit = 0.62 + 0.45 * Math.max(0, dot(f.n, LIGHT));
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < 4; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+          ctx.closePath();
+          ctx.fillStyle = f.color.charAt(0) === '#' ? shade(f.color, lit) : f.color;
+          ctx.fill();
+          if (f.kind === 'box') {
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = 'rgba(60,61,55,.85)';
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+          }
+        });
+    }
+
+    function wrap(text, max) {
+      const words = String(text).split(/\s+/),
+        lines = [];
+      let cur = '';
+      words.forEach((w) => {
+        if ((cur + ' ' + w).trim().length > max && cur) {
+          lines.push(cur);
+          cur = w;
+        } else cur = (cur + ' ' + w).trim();
+      });
+      if (cur) lines.push(cur);
+      return lines.slice(0, 3);
+    }
+
+    function rrect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawLabels(cam) {
+      const list = Array.from(S.actors.values())
+        .map((a) => ({ a: a, p: proj(cam, [a.x, 2.95, a.z]) }))
+        .sort((x, y) => y.p[2] - x.p[2]);
+      list.forEach((it) => {
+        const a = it.a,
+          p = it.p;
+        if (p[2] < 0.5) return;
+        const fs = Math.max(11, Math.min(15, 190 / p[2] + 5));
+        ctx.font = '700 ' + fs + 'px "DM Sans", system-ui, sans-serif';
+        const w = ctx.measureText(a.name).width + 14,
+          h = fs + 8;
+        rrect(p[0] - w / 2, p[1] - h, w, h, 8);
+        ctx.fillStyle = a.self ? '#D96868' : '#3C3D37';
+        ctx.fill();
+        ctx.fillStyle = a.self ? '#3C3D37' : '#ECDFCC';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(a.name, p[0], p[1] - h / 2 + 1);
+        const b = S.bubbles[a.id];
+        if (b && b.until > S.time) {
+          const lines = wrap(b.text, 22),
+            bw = Math.max(...lines.map((l) => ctx.measureText(l).width)) + 18,
+            bh = lines.length * (fs + 3) + 12;
+          const by = p[1] - h - 8 - bh;
+          rrect(p[0] - bw / 2, by, bw, bh, 10);
+          ctx.fillStyle = '#F7F7F3';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#3C3D37';
+          ctx.stroke();
+          ctx.fillStyle = '#3C3D37';
+          lines.forEach((l, i) => ctx.fillText(l, p[0], by + 6 + (i + 0.5) * (fs + 3)));
+        }
+      });
+    }
+
+    function frame(ts) {
+      const dt = Math.min(0.05, (ts - (S.last || ts)) / 1000);
+      S.last = ts;
+      S.time += dt;
+      const me = S.actors.get(S.selfId);
+      if (me) update(me, dt);
+      S.actors.forEach((a) => {
+        if (!a.self) peerStep(a, dt);
+      });
+      if (me) {
+        S.cx += (me.x - S.cx) * Math.min(1, dt * 4);
+        S.cz += (me.z - S.cz) * Math.min(1, dt * 4);
+      }
+
+      ctx.clearRect(0, 0, S.W, S.H);
+      ctx.fillStyle = THEMES[S.theme].bg;
+      ctx.fillRect(0, 0, S.W, S.H);
+      const cam = camera();
+      drawFloor(cam);
+      if (S.target) {
+        const ring = [];
+        for (let i = 0; i < 16; i++) {
+          const t = (i / 16) * Math.PI * 2;
+          ring.push(
+            proj(cam, [S.target[0] + Math.cos(t) * 0.4, 0, S.target[1] + Math.sin(t) * 0.4]),
+          );
+        }
+        ctx.beginPath();
+        ring.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+        ctx.closePath();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#D96868';
+        ctx.stroke();
+      }
+      const faces = [];
+      buildProps(faces);
+      S.actors.forEach((a) => buildActor(a, faces));
+      drawFaces(cam, faces);
+      drawLabels(cam);
+      S.raf = requestAnimationFrame(frame);
+    }
+
+    function update(a, dt) {
+      let dx = 0,
+        dz = 0;
+      const k = S.keys;
+      const fx = -Math.sin(S.yaw),
+        fz = -Math.cos(S.yaw);
+      const rx = Math.cos(S.yaw),
+        rz = -Math.sin(S.yaw);
+      if (k.ArrowUp || k.w) {
+        dx += fx;
+        dz += fz;
+      }
+      if (k.ArrowDown || k.s) {
+        dx -= fx;
+        dz -= fz;
+      }
+      if (k.ArrowRight || k.d) {
+        dx += rx;
+        dz += rz;
+      }
+      if (k.ArrowLeft || k.a) {
+        dx -= rx;
+        dz -= rz;
+      }
+      if (dx || dz) S.target = null;
+      else if (S.target) {
+        dx = S.target[0] - a.x;
+        dz = S.target[1] - a.z;
+        if (Math.hypot(dx, dz) < 0.12) {
+          S.target = null;
+          dx = dz = 0;
+        }
+      }
+      const l = Math.hypot(dx, dz);
+      a.moving = l > 0;
+      if (l > 0) {
+        if (a.emote && a.emote.type !== 'jump') a.emote = null;
+        const step = Math.min(3.4 * dt, S.target ? l : 99);
+        const lim = (v) => Math.max(-half() + 0.5, Math.min(half() - 0.5, v));
+        const nx = lim(a.x + (dx / l) * step),
+          nz = lim(a.z + (dz / l) * step);
+        let moved = false;
+        if (!blocked(nx, a.z)) {
+          a.x = nx;
+          moved = true;
+        }
+        if (!blocked(a.x, nz)) {
+          a.z = nz;
+          moved = true;
+        }
+        if (!moved) S.target = null;
+        a.ry = Math.atan2(dx, dz);
+      }
+      S.actors.forEach((o) => {
+        if (o === a) return;
+        const ox = a.x - o.x,
+          oz = a.z - o.z,
+          d = Math.hypot(ox, oz);
+        if (d > 0 && d < 0.7) {
+          a.x += (ox / d) * (0.7 - d) * 0.5;
+          a.z += (oz / d) * (0.7 - d) * 0.5;
+        }
+      });
+    }
+
+    function peerStep(a, dt) {
+      const dx = a.tx - a.x,
+        dz = a.tz - a.z,
+        l = Math.hypot(dx, dz);
+      a.moving = l > 0.05;
+      if (a.moving) {
+        const step = Math.min(l, 3.6 * dt);
+        a.x += (dx / l) * step;
+        a.z += (dz / l) * step;
+        a.ry = Math.atan2(dx, dz);
+      } else if (a.fry != null) a.ry = a.fry;
+    }
+
+    /* input */
+    let down = null;
+    const onDown = (e) => {
+      down = { x: e.clientX, y: e.clientY, yaw: S.yaw, moved: false };
+      try {
+        canvas.setPointerCapture(e.pointerId);
+      } catch (er) {
+        /* ignore */
+      }
+    };
+    const onMove = (e) => {
+      if (!down) return;
+      const dx = e.clientX - down.x;
+      if (Math.abs(dx) > 6 || Math.abs(e.clientY - down.y) > 6) down.moved = true;
+      if (down.moved) S.yaw = down.yaw - dx * 0.008;
+    };
+    const onUp = (e) => {
+      if (down && !down.moved) {
+        const r = canvas.getBoundingClientRect();
+        const cam = camera();
+        const sx = e.clientX - r.left,
+          sy = e.clientY - r.top;
+        let hit = null;
+        S.actors.forEach((a) => {
+          const q = proj(cam, [a.x, 1.3, a.z]);
+          if (
+            q[2] > 0.5 &&
+            Math.hypot(q[0] - sx, q[1] - sy) < (cam.focal / q[2]) * 1.0 &&
+            (!hit || q[2] < hit.z)
+          )
+            hit = { id: a.id, z: q[2] };
+        });
+        const p = hit ? null : unproject(cam, sx, sy);
+        if (hit && !S.actors.get(hit.id).self && hooks && hooks.onPick) hooks.onPick(hit.id);
+        else if (p)
+          S.target = [
+            Math.max(-half() + 0.5, Math.min(half() - 0.5, p[0])),
+            Math.max(-half() + 0.5, Math.min(half() - 0.5, p[1])),
+          ];
+      }
+      down = null;
+    };
+    const onWheel = (e) => {
+      e.preventDefault();
+      S.dist = Math.max(9, Math.min(24, S.dist + e.deltaY * 0.01));
+    };
+    const typing = () => {
+      const t = document.activeElement;
+      return t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT');
+    };
+    const onKey = (e) => {
+      if (typing() && e.type === 'keydown') return;
+      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].indexOf(k) >= 0) e.preventDefault();
+      if (e.type === 'keydown' && !e.repeat && hooks && hooks.onKey && hooks.onKey(k)) return;
+      S.keys[k] = e.type === 'keydown';
+    };
+    canvas.addEventListener('pointerdown', onDown);
+    canvas.addEventListener('pointermove', onMove);
+    canvas.addEventListener('pointerup', onUp);
+    canvas.addEventListener('pointercancel', () => {
+      down = null;
+    });
+    canvas.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('keyup', onKey);
+    window.addEventListener('resize', resize);
+    resize();
+    S.raf = requestAnimationFrame(frame);
+
+    return {
+      resize,
+      setSelf(u) {
+        S.selfId = u.id;
+        S.actors.set(u.id, {
+          id: u.id,
+          name: u.name,
+          cfg: u.cfg,
+          x: u.x,
+          z: u.z,
+          tx: u.x,
+          tz: u.z,
+          ry: 0,
+          phase: 0,
+          moving: false,
+          self: true,
+        });
+        S.cx = u.x;
+        S.cz = u.z;
+      },
+      syncPeers(list) {
+        const ids = {};
+        list.forEach((p) => {
+          ids[p.id] = true;
+          let a = S.actors.get(p.id);
+          if (!a) {
+            a = {
+              id: p.id,
+              x: p.x,
+              z: p.z,
+              ry: p.ry,
+              phase: Math.random() * 6,
+              moving: false,
+              self: false,
+            };
+            S.actors.set(p.id, a);
+          }
+          a.name = p.name;
+          a.cfg = p.avatar;
+          a.tx = p.x;
+          a.tz = p.z;
+          a.fry = p.ry;
+          if (p.emote && p.emote_at !== a.emoteId) {
+            a.emoteId = p.emote_at;
+            a.emote = { type: p.emote, start: S.time, dur: EMOTE_DUR[p.emote] || 2.5 };
+          }
+        });
+        S.actors.forEach((a, id) => {
+          if (!a.self && !ids[id]) S.actors.delete(id);
+        });
+      },
+      emote(type) {
+        const a = S.actors.get(S.selfId);
+        if (a && EMOTE_DUR[type]) {
+          a.emote = { type: type, start: S.time, dur: EMOTE_DUR[type] };
+        }
+      },
+      setTheme(name) {
+        if (THEMES[name]) S.theme = name;
+      },
+      spots() {
+        return THEMES[S.theme].spots || [];
+      },
+      themes() {
+        return Object.keys(THEMES).map((k) => ({ key: k, label: THEMES[k].label }));
+      },
+      say(id, text) {
+        S.bubbles[id] = { text: text, until: S.time + 7 };
+      },
+      self() {
+        const a = S.actors.get(S.selfId);
+        return a ? { x: a.x, z: a.z, ry: a.ry } : { x: 0, z: 0, ry: 0 };
+      },
+      count() {
+        return S.actors.size;
+      },
+      destroy() {
+        cancelAnimationFrame(S.raf);
+        window.removeEventListener('keydown', onKey);
+        window.removeEventListener('keyup', onKey);
+        window.removeEventListener('resize', resize);
+      },
+    };
+  }
+
+  return { create };
+})();
+
+</script>
+<script>
+/* Server tiruan untuk demo: semua data ada di memori browser, hilang saat halaman dimuat ulang. */
+window.API = (function () {
+  const FACS = ['FEB', 'FH', 'FIKES', 'FT', 'FIK', 'FK', 'FISIP'];
+  const now = () => new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const stamp = (d) =>
+    `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  const ago = (min) => stamp(new Date(Date.now() - min * 60000));
+  const fail = (message, code) => Object.assign(new Error(message), { code: code || 'ERR' });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  const users = [];
+  function addUser(o) {
+    const u = Object.assign(
+      { id: users.length + 1, bio: '', roblox: '', instagram: '', interests: [], ukm: '', ksm: '', ormawa: '', password: 'demo1234', angkatan: 2024 },
+      o,
+    );
+    u.nickname = u.nickname || u.name.split(' ')[0];
+    u.avatar = u.avatar || Avatar.random();
+    users.push(u);
+    return u;
+  }
+  const me0 = addUser({ username: 'demo', email: 'demo@upnvj.ac.id', name: 'Demo Mahasiswa', nickname: 'Demo', faculty: 'FIK', interests: ['ngoding', 'kopi'], bio: 'Mode demo, data hilang kalau halaman dimuat ulang.' });
+  const ayu = addUser({ username: 'ayu', email: 'ayu@x.id', name: 'Ayu Lestari', faculty: 'FIK', interests: ['ngoding', 'musik'], ukm: 'Paduan Suara', angkatan: 2023 });
+  const beni = addUser({ username: 'beni', email: 'beni@x.id', name: 'Beni Saputra', faculty: 'FEB', interests: ['ngoding', 'futsal', 'kopi'], ormawa: 'BEM FEB', ksm: 'KSM Statistika', angkatan: 2023, bio: 'Cari temen belajar statistik.' });
+  const cici = addUser({ username: 'cici', email: 'cici@x.id', name: 'Cici Anggraini', faculty: 'FH', interests: ['film', 'baca', 'kopi'] });
+  const dika = addUser({ username: 'dika', email: 'dika@x.id', name: 'Dika Pratama', faculty: 'FT', interests: ['gaming', 'ngoding'], ukm: 'UKM Futsal', angkatan: 2022 });
+  const eka = addUser({ username: 'eka', email: 'eka@x.id', name: 'Eka Wulandari', faculty: 'FISIP', interests: ['foto', 'traveling'], ukm: 'UKM Fotografi', angkatan: 2024 });
+  const fira = addUser({ username: 'fira', email: 'fira@x.id', name: 'Fira Maharani', faculty: 'FK', interests: ['musik', 'kuliner'], ksm: 'KSM Medika', angkatan: 2024 });
+  const gita = addUser({ username: 'gita', email: 'gita@x.id', name: 'Gita Nirmala', faculty: 'FIKES', interests: ['basket', 'kuliner'] });
+
+  let session = me0.id;
+  const meU = () => {
+    const u = users.find((x) => x.id === session);
+    if (!u) throw fail('Silakan login dulu.', 'AUTH');
+    return u;
+  };
+  const byId = (id) => users.find((u) => u.id === Number(id));
+
+  const fr = []; // {a,b,req,status}
+  const pairOf = (x, y) => (x < y ? [x, y] : [y, x]);
+  const findFr = (x, y) => { const [a, b] = pairOf(x, y); return fr.find((f) => f.a === a && f.b === b); };
+  const link = (x, y, req, status) => { const [a, b] = pairOf(x, y); fr.push({ a, b, req, status }); };
+  link(me0.id, beni.id, me0.id, 'accepted');
+  link(me0.id, cici.id, cici.id, 'accepted');
+  link(me0.id, ayu.id, ayu.id, 'accepted');
+  link(me0.id, dika.id, dika.id, 'pending');
+  link(me0.id, eka.id, me0.id, 'pending');
+
+  const convs = [];
+  const msgs = [];
+  const members = {};
+  let plans = [];
+  const rsvps = [];
+  let mid = 0;
+  let cidc = 0;
+  function addConv(type, name, ids, extra) {
+    const c = Object.assign({ id: ++cidc, type, name: name || null, description: '', code: null, created_at: ago(500), reads: {} }, extra);
+    convs.push(c);
+    members[c.id] = ids.slice();
+    return c;
+  }
+  function addMsg(cid, uid, kind, body, planId, minAgo) {
+    const m = { id: ++mid, conv_id: cid, user_id: uid, kind, body, plan_id: planId || null, created_at: minAgo ? ago(minAgo) : stamp(now()) };
+    msgs.push(m);
+    return m;
+  }
+  const dm1 = addConv('dm', null, [me0.id, beni.id]);
+  const dm2 = addConv('dm', null, [me0.id, cici.id]);
+  const grp = addConv('group', 'Anak Ngoding Lintas Fakultas', [me0.id, ayu.id, beni.id, cici.id], { description: 'Belajar bareng, FIK, FEB, FH', code: 'NGODING1' });
+  addMsg(dm1.id, beni.id, 'text', 'Halo! Kamu FIK ya? Aku lagi belajar statistik, ada tips?', 0, 90);
+  addMsg(dm1.id, me0.id, 'text', 'Halo Ben, boleh. Kita ketemu di kantin?', 0, 80);
+  addMsg(dm2.id, cici.id, 'text', 'Hai, salam kenal dari FH', 0, 300);
+  addMsg(grp.id, 0, 'system', 'Demo membuat grup ini', 0, 400);
+  addMsg(grp.id, ayu.id, 'text', 'Ada yang mau ngerjain tugas web bareng minggu ini?', 0, 120);
+  addMsg(grp.id, beni.id, 'text', 'Gas, Kamis siang di perpus?', 0, 110);
+  const soon = new Date(Date.now() + 2 * 86400000); soon.setHours(13, 0, 0, 0);
+  plans.push({ id: 1, conv_id: grp.id, creator_id: beni.id, title: 'Kerja kelompok web', place_key: 'kampus-pl', place_name: 'Kampus Pondok Labu', starts_at: stamp(soon), note: 'Bawa laptop' });
+  rsvps.push({ plan_id: 1, user_id: beni.id, status: 'going' }, { plan_id: 1, user_id: ayu.id, status: 'going' });
+  addMsg(grp.id, beni.id, 'plan', 'Kerja kelompok web', 1, 100);
+
+  const card = (u) => ({ id: u.id, username: u.username, name: u.name, nickname: u.nickname, faculty: u.faculty, angkatan: u.angkatan, avatar: u.avatar, interests: u.interests.slice(), ukm: u.ukm, ksm: u.ksm, ormawa: u.ormawa, badge_name: (() => { const ids = fr.filter((f) => f.status === 'accepted' && (f.a === u.id || f.b === u.id)).map((f) => (f.a === u.id ? f.b : f.a)); const n = new Set(ids.map((i) => byId(i).faculty).filter((x) => x !== u.faculty)).size; return n >= 6 ? 'Satu UPN' : n >= 3 ? 'Penjelajah' : n >= 1 ? 'Kenalan Baru' : ''; })() });
+  const status = (u) => {
+    if (u.id === session) return 'self';
+    const f = findFr(session, u.id);
+    if (!f) return 'none';
+    if (f.status === 'accepted') return 'friends';
+    return f.req === session ? 'sent' : 'received';
+  };
+  const pub = (u) => Object.assign(card(u), { bio: u.bio, friend_status: status(u), roblox: status(u) === 'friends' || u.id === session ? u.roblox : '', instagram: status(u) === 'friends' || u.id === session ? u.instagram : '' });
+  const friendIds = (id) => fr.filter((f) => f.status === 'accepted' && (f.a === id || f.b === id)).map((f) => (f.a === id ? f.b : f.a));
+  function badge(u) {
+    const n = new Set(friendIds(u.id).map((i) => byId(i).faculty).filter((f) => f !== u.faculty)).size;
+    const lv = [[6, 'Satu UPN'], [3, 'Penjelajah'], [1, 'Kenalan Baru']];
+    const hit = lv.find((l) => n >= l[0]);
+    const nx = lv.slice().reverse().find((l) => n < l[0]);
+    return { faculties: n, name: hit ? hit[1] : '', next: nx ? { name: nx[1], need: nx[0] } : null };
+  }
+  const selfU = (u) => Object.assign(pub(u), { email: u.email, roblox: u.roblox, instagram: u.instagram, badge: badge(u) });
+
+  const isMember = (cid, uid) => (members[cid] || []).includes(uid);
+  const needMember = (cid) => {
+    const c = convs.find((x) => x.id === Number(cid));
+    if (!c) throw fail('Percakapan tidak ditemukan.', 'NOTFOUND');
+    if (!isMember(c.id, session)) throw fail('Kamu bukan anggota percakapan ini.', 'FORBIDDEN');
+    return c;
+  };
+  function convOut(c) {
+    const l = msgs.filter((m) => m.conv_id === c.id).slice(-1)[0];
+    const read = c.reads[session] || 0;
+    const o = {
+      id: c.id, type: c.type, name: c.name, description: c.description, members_count: members[c.id].length,
+      unread: msgs.filter((m) => m.conv_id === c.id && m.id > read && m.user_id !== session).length,
+      created_at: c.created_at,
+      last: l ? { id: l.id, kind: l.kind, body: l.body, user_id: l.user_id || 0, nick: l.user_id ? byId(l.user_id).nickname : null, created_at: l.created_at } : null,
+    };
+    if (c.type === 'dm') {
+      const other = byId(members[c.id].find((i) => i !== session));
+      o.name = other.nickname; o.avatar = other.avatar; o.other = card(other);
+    }
+    return o;
+  }
+  const planOut = (p) => {
+    const rs = rsvps.filter((r) => r.plan_id === p.id);
+    const going = rs.filter((r) => r.status === 'going');
+    const mine = rs.find((r) => r.user_id === session);
+    return Object.assign({}, p, { going: going.length, no: rs.length - going.length, going_names: going.slice(0, 4).map((r) => byId(r.user_id).nickname), mine: mine ? mine.status : null });
+  };
+  function listMsgs(c, p) {
+    let list = msgs.filter((m) => m.conv_id === c.id);
+    let hasMore = false;
+    if (p.before_id > 0) { list = list.filter((m) => m.id < p.before_id); hasMore = list.length > 30; list = list.slice(-30); }
+    else if (p.after_id > 0) list = list.filter((m) => m.id > p.after_id);
+    else { hasMore = list.length > 30; list = list.slice(-30); }
+    const us = {};
+    list.forEach((m) => { if (m.user_id) us[m.user_id] = card(byId(m.user_id)); });
+    const pl = list.filter((m) => m.plan_id).map((m) => planOut(plans.find((x) => x.id === m.plan_id))).filter(Boolean);
+    if (list.length) c.reads[session] = Math.max(c.reads[session] || 0, list[list.length - 1].id);
+    return { messages: list, users: us, plans: pl, has_more: hasMore };
+  }
+  const bots = ['Siap!', 'Boleh banget', 'Nanti aku kabarin ya', 'Haha iya juga', 'Oke, sampai ketemu'];
+  function botReply(c, from) {
+    const others = members[c.id].filter((i) => i !== session && i !== from);
+    if (!others.length) return;
+    setTimeout(() => addMsg(c.id, others[Math.floor(Math.random() * others.length)], 'text', bots[Math.floor(Math.random() * bots.length)]), 1500 + Math.random() * 1500);
+  }
+  const notifs = [];
+  let nid = 0;
+  const wchat = []; let wcid = 0;
+  function notify(userId, actorId, kind, body, minAgo) {
+    notifs.push({ id: ++nid, user_id: userId, actor_id: actorId, kind, text: body, created_at: minAgo ? ago(minAgo) : stamp(now()), seen: false });
+  }
+  notify(me0.id, dika.id, 'friend_request', 'mengirim permintaan pertemanan', 25);
+  notify(me0.id, ayu.id, 'friend_accept', 'menerima permintaan pertemananmu', 300);
+  notify(me0.id, beni.id, 'plan', 'membuat rencana "Kerja kelompok web"', 100);
+  notify(me0.id, cici.id, 'group_add', 'menambahkanmu ke grup Anak Ngoding Lintas Fakultas', 400);
+  const text = (v, max) => String(v == null ? '' : v).trim().slice(0, max);
+  const INTERESTS = ['ngoding', 'desain', 'musik', 'film', 'gaming', 'futsal', 'basket', 'kuliner', 'kopi', 'foto', 'baca', 'traveling'];
+  const joinCode = () => Math.random().toString(36).slice(2, 10).toUpperCase();
+
+  function planFields(i) {
+    const title = text(i.title, 60), place = text(i.place_name, 60);
+    if (title.length < 2) throw fail('Judul rencana minimal 2 huruf.');
+    if (place.length < 2) throw fail('Isi nama tempatnya.');
+    const d = new Date(String(i.starts_at).replace(' ', 'T'));
+    if (isNaN(d)) throw fail('Format tanggal atau jam salah.');
+    if (d.getTime() < Date.now() - 300000) throw fail('Waktunya sudah lewat. Pilih waktu yang akan datang.');
+    return { title, place_key: text(i.place_key, 30), place_name: place, starts_at: stamp(d), note: text(i.note, 120) };
+  }
+  function ownPlan(i) {
+    const p = plans.find((x) => x.id === Number(i.plan_id));
+    if (!p) throw fail('Rencana tidak ditemukan.', 'NOTFOUND');
+    needMember(p.conv_id);
+    if (p.creator_id !== session) throw fail('Cuma pembuat rencana yang bisa mengubah atau menghapusnya.', 'FORBIDDEN');
+    return p;
+  }
+
+  const H = {
+    register(i) {
+      const username = text(i.username, 20).toLowerCase(), email = text(i.email, 120).toLowerCase();
+      if (!/^[a-z0-9_]{3,20}$/.test(username)) throw fail('Username 3-20 karakter: huruf kecil, angka, underscore.');
+      if (!/^\S+@\S+\.\S+$/.test(email)) throw fail('Email tidak valid.');
+      if (String(i.password || '').length < 8) throw fail('Password minimal 8 karakter.');
+      if (users.some((u) => u.username === username || u.email === email)) throw fail('Username atau email sudah dipakai.', 'DUP');
+      const u = addUser({ username, email, name: text(i.name, 60) || username, ukm: text(i.ukm, 60), ksm: text(i.ksm, 60), ormawa: text(i.ormawa, 60), faculty: FACS.includes(i.faculty) ? i.faculty : 'FIK', angkatan: Number(i.angkatan) || 2024, password: i.password, avatar: Avatar.random() });
+      session = u.id;
+      return { user: selfU(u) };
+    },
+    login(i) {
+      const id = text(i.id, 120).toLowerCase();
+      const u = users.find((x) => x.username === id || x.email === id);
+      if (!u || u.password !== i.password) throw fail('ID atau password salah. Coba demo / demo1234.', 'BADLOGIN');
+      session = u.id;
+      return { user: selfU(u) };
+    },
+    logout() { session = 0; return {}; },
+    me() { return { user: selfU(meU()) }; },
+    profile_update(i) {
+      const u = meU();
+      ['name', 'nickname', 'roblox', 'instagram', 'bio', 'ukm', 'ksm', 'ormawa'].forEach((k) => { if (k in i) u[k] = text(i[k], k === 'bio' ? 160 : 60); });
+      if (FACS.includes(i.faculty)) u.faculty = i.faculty;
+      if (i.angkatan) u.angkatan = Number(i.angkatan);
+      if (Array.isArray(i.interests)) {
+        const l = i.interests.filter((x) => INTERESTS.includes(x));
+        if (l.length > 5) throw fail('Pilih maksimal 5 minat.');
+        u.interests = l;
+      }
+      if (i.avatar) u.avatar = Avatar.clampCfg(i.avatar);
+      return { user: selfU(u) };
+    },
+    search_users(i) {
+      const u = meU(), q = text(i.q, 40).toLowerCase().replace(/^@/, '');
+      let l = users.filter((x) => x.id !== u.id);
+      if (i.faculty) l = l.filter((x) => x.faculty === i.faculty);
+      if (i.angkatan) l = l.filter((x) => x.angkatan === Number(i.angkatan));
+      if (i.interest) l = l.filter((x) => x.interests.includes(i.interest));
+      if (i.ukm) l = l.filter((x) => x.ukm.toLowerCase().includes(text(i.ukm, 60).toLowerCase()));
+      if (i.ksm) l = l.filter((x) => x.ksm.toLowerCase().includes(text(i.ksm, 60).toLowerCase()));
+      if (q) l = l.filter((x) => x.username.includes(q) || x.name.toLowerCase().includes(q) || x.nickname.toLowerCase().includes(q));
+      return { users: l.slice(0, 20).map(pub) };
+    },
+    user_get(i) {
+      meU();
+      const t = byId(i.user_id);
+      if (!t) throw fail('Pengguna tidak ditemukan.', 'NOTFOUND');
+      return t.id === session ? selfU(t) : Object.assign(pub(t), { badge: badge(t) });
+    },
+    faculty_stats() {
+      meU();
+      const counts = {}; FACS.forEach((f) => (counts[f] = users.filter((u) => u.faculty === f).length));
+      return { counts };
+    },
+    friend_request(i) {
+      const u = meU(), t = byId(i.user_id);
+      if (!t || t.id === u.id) throw fail('Pengguna tidak valid.');
+      const f = findFr(u.id, t.id);
+      if (f) {
+        if (f.status === 'pending' && f.req !== u.id) { f.status = 'accepted'; return { status: 'friends' }; }
+        throw fail('Sudah ada permintaan atau pertemanan.', 'DUP');
+      }
+      link(u.id, t.id, u.id, 'pending');
+      notify(t.id, u.id, 'friend_request', 'mengirim permintaan pertemanan');
+      if (t.id !== u.id) setTimeout(() => { const g = findFr(u.id, t.id); if (g && g.status === 'pending' && Math.random() < 0.5) { g.status = 'accepted'; notify(u.id, t.id, 'friend_accept', 'menerima permintaan pertemananmu'); } }, 4000);
+      return { status: 'sent' };
+    },
+    friend_respond(i) {
+      const u = meU(), f = findFr(u.id, Number(i.user_id));
+      if (!f || f.status !== 'pending' || f.req === u.id) throw fail('Permintaan tidak ditemukan.', 'NOTFOUND');
+      if (i.accept) { f.status = 'accepted'; notify(f.req, u.id, 'friend_accept', 'menerima permintaan pertemananmu'); if (!convs.find((x) => x.type === 'dm' && isMember(x.id, u.id) && isMember(x.id, f.req))) addConv('dm', null, [u.id, f.req]); return { status: 'friends' }; }
+      fr.splice(fr.indexOf(f), 1);
+      return { status: 'none' };
+    },
+    friend_remove(i) {
+      const u = meU(), f = findFr(u.id, Number(i.user_id));
+      if (f) fr.splice(fr.indexOf(f), 1);
+      return { status: 'none' };
+    },
+    friends_list() {
+      const u = meU(), out = { friends: [], incoming: [], outgoing: [] };
+      fr.filter((f) => f.a === u.id || f.b === u.id).forEach((f) => {
+        const o = byId(f.a === u.id ? f.b : f.a);
+        if (f.status === 'accepted') out.friends.push(pub(o));
+        else if (f.req === u.id) out.outgoing.push(pub(o));
+        else out.incoming.push(pub(o));
+      });
+      out.friends.sort((a, b) => a.nickname.localeCompare(b.nickname));
+      return out;
+    },
+    overview() {
+      const u = meU();
+      const mine = convs.filter((c) => isMember(c.id, u.id)).map(convOut);
+      mine.sort((a, b) => ((b.last && b.last.id) || 0) - ((a.last && a.last.id) || 0));
+      const notif_unseen = notifs.filter((n) => n.user_id === u.id && !n.seen).length;
+      return { convs: mine, notif_unseen, incoming: fr.filter((f) => f.status === 'pending' && f.req !== u.id && (f.a === u.id || f.b === u.id)).length };
+    },
+    dm_open(i) {
+      const u = meU(), t = byId(i.user_id);
+      const f = t && findFr(u.id, t.id);
+      if (!t || !f || f.status !== 'accepted') throw fail('Kamu bisa chat setelah berteman.', 'FORBIDDEN');
+      let c = convs.find((x) => x.type === 'dm' && isMember(x.id, u.id) && isMember(x.id, t.id));
+      if (!c) c = addConv('dm', null, [u.id, t.id]);
+      return convOut(c);
+    },
+    group_create(i) {
+      const u = meU(), name = text(i.name, 40);
+      if (name.length < 2) throw fail('Nama grup minimal 2 huruf.');
+      const c = addConv('group', name, [u.id], { description: text(i.description, 120), code: joinCode() });
+      addMsg(c.id, 0, 'system', u.nickname + ' membuat grup ini');
+      return convOut(c);
+    },
+    group_join(i) {
+      const u = meU(), code = text(i.code, 8).toUpperCase();
+      const c = convs.find((x) => x.code === code);
+      if (!c) throw fail('Kode undangan tidak ditemukan.', 'NOTFOUND');
+      if (!isMember(c.id, u.id)) { members[c.id].push(u.id); addMsg(c.id, 0, 'system', u.nickname + ' bergabung'); }
+      return convOut(c);
+    },
+    group_info(i) {
+      const c = needMember(i.conv_id);
+      if (c.type !== 'group') throw fail('Ini bukan grup.');
+      return { id: c.id, name: c.name, description: c.description, invite_code: c.code, members: members[c.id].map((id, k) => Object.assign(card(byId(id)), { role: k === 0 ? 'owner' : 'member' })) };
+    },
+    group_add(i) {
+      const c = needMember(i.conv_id);
+      (i.user_ids || []).forEach((id) => {
+        if (friendIds(session).includes(Number(id)) && !isMember(c.id, Number(id))) { members[c.id].push(Number(id)); addMsg(c.id, 0, 'system', byId(id).nickname + ' ditambahkan'); }
+      });
+      return { ok: true };
+    },
+    group_leave(i) {
+      const c = needMember(i.conv_id);
+      members[c.id] = members[c.id].filter((x) => x !== session);
+      return {};
+    },
+    msg_list(i) { return listMsgs(needMember(i.conv_id), i); },
+    msg_send(i) {
+      const c = needMember(i.conv_id), body = text(i.body, 1000);
+      if (!body) throw fail('Pesan kosong.');
+      const m = addMsg(c.id, session, 'text', body);
+      c.reads[session] = m.id;
+      botReply(c, session);
+      return m;
+    },
+    room_sync(i) {
+      const c = needMember(i.conv_id), t = Date.now() / 1000;
+      const peers = members[c.id].filter((x) => x !== session).map((id, k) => ({
+        id, name: byId(id).nickname, avatar: byId(id).avatar,
+        x: Math.sin(t / 5 + k * 2) * 5, z: Math.cos(t / 6 + k) * 4, ry: 0, emote: '', emote_at: 0,
+      }));
+      const r = listMsgs(c, { after_id: Number(i.after_id) || 0 });
+      return Object.assign(r, { peers });
+    },
+    room_leave() { return {}; },
+    notif_list(i) {
+      const u = meU(), lim = Math.min(Number(i.limit) || 6, 100);
+      const mine = notifs.filter((n) => n.user_id === u.id).sort((a, b) => b.id - a.id);
+      const items = mine.filter((n) => n.kind !== 'friend_request').slice(0, lim).map((n) => ({ id: n.id, kind: n.kind, text: n.text, created_at: n.created_at, seen: n.seen, actor: n.actor_id ? card(byId(n.actor_id)) : null }));
+      const requests = fr.filter((f) => f.status === 'pending' && f.req !== u.id && (f.a === u.id || f.b === u.id)).map((f) => card(byId(f.req)));
+      return { items, requests, unseen: mine.filter((n) => !n.seen).length };
+    },
+    notif_seen() { const u = meU(); notifs.forEach((n) => { if (n.user_id === u.id) n.seen = true; }); return {}; },
+    world_sync(i) {
+      meU();
+      if (i.say) { wchat.push({ id: ++wcid, user_id: session, name: byId(session).nickname, body: String(i.say).slice(0, 120), t: Date.now() }); }
+      const chatOut = wchat.filter((m) => m.id > (Number(i.after_id) || 0) && Date.now() - m.t < 60000).slice(-8).map((m) => ({ id: m.id, user_id: m.user_id, name: m.name, body: m.body, created_at: '' }));
+      const t = Date.now() / 1000, slot = Math.floor(Date.now() / 4500) * 4500;
+      const spots = [{ id: 3, x: 10, z: 1.8, e: 'read' }, { id: 4, x: -9, z: 2, e: 'eat' }, { id: 5, x: 0.6, z: 8.5, e: 'play' }];
+      const peers = users.filter((x) => x.id !== session).map((x, k) => {
+        const sp = spots.find((s) => s.id === x.id);
+        if (sp) return { id: x.id, name: x.nickname, avatar: x.avatar, x: sp.x, z: sp.z, ry: 0, emote: sp.e, emote_at: slot };
+        return { id: x.id, name: x.nickname, avatar: x.avatar, x: Math.sin(t / (6 + k) + k * 2) * 11, z: Math.cos(t / (7 + k) + k) * 9 + 2, ry: 0, emote: '', emote_at: 0 };
+      });
+      return { peers, chat: chatOut };
+    },
+    world_leave() { return {}; },
+    plan_create(i) {
+      const c = needMember(i.conv_id), f = planFields(i);
+      const p = Object.assign({ id: plans.length ? Math.max(...plans.map((x) => x.id)) + 1 : 1, conv_id: c.id, creator_id: session }, f);
+      plans.push(p);
+      rsvps.push({ plan_id: p.id, user_id: session, status: 'going' });
+      addMsg(c.id, session, 'plan', f.title, p.id);
+      return planOut(p);
+    },
+    plan_update(i) { const p = ownPlan(i); Object.assign(p, planFields(i)); return planOut(p); },
+    plan_delete(i) {
+      const p = ownPlan(i);
+      plans = plans.filter((x) => x !== p);
+      for (let k = msgs.length - 1; k >= 0; k--) if (msgs[k].plan_id === p.id) msgs.splice(k, 1);
+      return {};
+    },
+    plan_list() {
+      meU();
+      const since = Date.now() - 3 * 3600000;
+      const l = plans.filter((p) => isMember(p.conv_id, session) && new Date(p.starts_at.replace(' ', 'T')).getTime() >= since);
+      l.sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+      return { plans: l.map((p) => Object.assign(planOut(p), { conv_name: convOut(convs.find((c) => c.id === p.conv_id)).name })) };
+    },
+    plan_rsvp(i) {
+      const p = plans.find((x) => x.id === Number(i.plan_id));
+      if (!p) throw fail('Rencana tidak ditemukan.', 'NOTFOUND');
+      needMember(p.conv_id);
+      if (!['going', 'no', 'none'].includes(i.status)) throw fail('Status tidak valid.');
+      const k = rsvps.findIndex((r) => r.plan_id === p.id && r.user_id === session);
+      if (k >= 0) rsvps.splice(k, 1);
+      if (i.status !== 'none') rsvps.push({ plan_id: p.id, user_id: session, status: i.status });
+      return planOut(p);
+    },
+    suggest_users() {
+      const u = meU();
+      const l = users.filter((x) => x.id !== u.id && status(x) === 'none').map((x) => {
+        const shared = x.interests.filter((k) => u.interests.includes(k));
+        return Object.assign(card(x), { shared, score: shared.length * 2 + (x.faculty !== u.faculty ? 1 : 0) });
+      });
+      l.sort((a, b) => b.score - a.score);
+      return { users: l.slice(0, 6) };
+    },
+  };
+
+  async function call(action, payload) {
+    await wait(60);
+    if (!H[action]) throw fail('Aksi tidak dikenal.');
+    return JSON.parse(JSON.stringify(H[action](payload || {})));
+  }
+  return { call, demoUsers: () => users };
+})();
+
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const A = window.Avatar;
+  const API = window.API;
+  const PLACES = window.PLACES;
+  const TZ = 'Asia/Jakarta';
+
+  const FACULTIES = [
+    { code: 'FEB', name: 'Ekonomi dan Bisnis', color: '#E8C78A' },
+    { code: 'FH', name: 'Hukum', color: '#A9B5A4' },
+    { code: 'FIKES', name: 'Ilmu Kesehatan', color: '#E9A8A0' },
+    { code: 'FT', name: 'Teknik', color: '#9C9A93' },
+    { code: 'FIK', name: 'Ilmu Komputer', color: '#8FD3B5' },
+    { code: 'FK', name: 'Kedokteran', color: '#F0D58C' },
+    { code: 'FISIP', name: 'Ilmu Sosial dan Ilmu Politik', color: '#B6CDA8' },
+  ];
+  const INTERESTS = [
+    { code: 'ngoding', label: 'Ngoding' },
+    { code: 'desain', label: 'Desain' },
+    { code: 'musik', label: 'Musik' },
+    { code: 'film', label: 'Film' },
+    { code: 'gaming', label: 'Gaming' },
+    { code: 'futsal', label: 'Futsal' },
+    { code: 'basket', label: 'Basket' },
+    { code: 'kuliner', label: 'Kuliner' },
+    { code: 'kopi', label: 'Kopi' },
+    { code: 'foto', label: 'Fotografi' },
+    { code: 'baca', label: 'Baca buku' },
+    { code: 'traveling', label: 'Jalan-jalan' },
+  ];
+  const INTEREST_MAX = 5;
+  const interestLabel = (code) => (INTERESTS.find((i) => i.code === code) || { label: code }).label;
+  const fac = (code) =>
+    FACULTIES.find((f) => f.code === code) || {
+      code,
+      name: code,
+      color: '#A9B5A4',
+    };
+
+  // Semua ikon: garis 1.75, ujung membulat, warna ikut teks.
+  const icon = (paths) =>
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" ' +
+    'stroke-linecap="round" stroke-linejoin="round">' +
+    paths +
+    '</svg>';
+
+  const ICON = {
+    chat: icon('<path d="M4 5h16v11H9l-5 4z"/>'),
+    people: icon(
+      '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.6"/><path d="M17 14.2c2.7.1 4.5 2 4.5 4.8"/>',
+    ),
+    cal: icon(
+      '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    ),
+    user: icon(
+      '<rect x="5" y="3.5" width="14" height="10" rx="4"/><path d="M4 21c0-3.8 3.6-6 8-6s8 2.2 8 6"/>',
+    ),
+    plus: icon('<path d="M12 5v14M5 12h14"/>'),
+    send: icon('<path d="M4 12 20 4l-4 16-4.5-6.5z"/>'),
+    pin: icon(
+      '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/>',
+    ),
+    clock: icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>'),
+    back: icon('<path d="M15 5l-7 7 7 7"/>'),
+    info: icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>'),
+    group: icon(
+      '<circle cx="9" cy="8.5" r="3"/><path d="M3 19c0-3 2.6-5 6-5s6 2 6 5"/><path d="M18 8v6M15 11h6"/>',
+    ),
+    key: icon('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>'),
+    cube: '<svg viewBox="0 0 64 64" fill="none" stroke="#66635C" stroke-width="1.75" stroke-linejoin="round"><path d="M32 6 56 19v26L32 58 8 45V19z" fill="#E6E0D4"/><path d="M8 19l24 13 24-13M32 32v26" /><path d="M32 6 56 19 32 32 8 19z" fill="#B6DFCB"/></svg>',
+    x: icon('<path d="M6 6l12 12M18 6 6 18"/>'),
+    map: icon('<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/>'),
+    bell: icon('<path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/>'),
+    edit: icon('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
+  };
+
+  const S = {
+    me: null,
+    tab: 'chat',
+    convs: [],
+    active: null,
+    msgs: {},
+    users: {},
+    plans: {},
+    friends: { friends: [], incoming: [], outgoing: [] },
+    incomingCount: 0,
+    timers: [],
+    convQ: '',
+    search: { q: '', faculty: '', angkatan: '', interest: '', ukm: '', ksm: '', seq: 0 },
+    notif: { items: [], requests: [], unseen: 0 },
+    world: null,
+    sched: null,
+  };
+
+  const root = document.getElementById('app');
+  const $ = (sel, el) => (el || document).querySelector(sel);
+  const $$ = (sel, el) => Array.from((el || document).querySelectorAll(sel));
+  const esc = (s) =>
+    String(s == null ? '' : s).replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+        })[c],
+    );
+  const node = (html) => {
+    const t = document.createElement('template');
+    t.innerHTML = html.trim();
+    return t.content.firstElementChild;
+  };
+
+  const iso = (s) => String(s).replace(' ', 'T') + '+07:00';
+  const parseWIB = (s) => new Date(iso(s));
+  const fmt = (d, o) =>
+    new Intl.DateTimeFormat('id-ID', Object.assign({ timeZone: TZ }, o)).format(d);
+  const todayWIB = () => new Intl.DateTimeFormat('sv-SE', { timeZone: TZ }).format(new Date());
+  const timeOf = (s) =>
+    fmt(parseWIB(s), {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).replace('.', ':');
+  const dayKey = (s) => new Intl.DateTimeFormat('sv-SE', { timeZone: TZ }).format(parseWIB(s));
+  function dayLabel(s) {
+    const k = dayKey(s);
+    const t = todayWIB();
+    const y = new Intl.DateTimeFormat('sv-SE', { timeZone: TZ }).format(
+      new Date(Date.now() - 864e5),
+    );
+    if (k === t) return 'Hari ini';
+    if (k === y) return 'Kemarin';
+    return fmt(parseWIB(s), {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+    });
+  }
+  function shortStamp(s) {
+    if (!s) return '';
+    return dayKey(s) === todayWIB()
+      ? timeOf(s)
+      : fmt(parseWIB(s), { day: 'numeric', month: 'short' });
+  }
+
+  function avHtml(cfg, cls, body) {
+    return `<div class="av ${cls || ''}">${A.svg(cfg, { head: !body })}</div>`;
+  }
+  // Minat yang sama dengan akunku diberi tanda supaya kelihatan.
+  function interestChips(list, max) {
+    const mine = (S.me && S.me.interests) || [];
+    return (list || [])
+      .slice(0, max || INTEREST_MAX)
+      .map(
+        (c) =>
+          `<span class="chip ${mine.includes(c) ? 'match' : ''}">${esc(interestLabel(c))}</span>`,
+      )
+      .join('');
+  }
+
+  function facChip(code) {
+    const f = fac(code);
+    return `<span class="chip" title="${esc(f.name)}"><span class="dot" style="background:${f.color}"></span>${esc(f.code)}</span>`;
+  }
+  const nick = (u) => (u && (u.nickname || u.name)) || 'Pengguna';
+
+  /* feedback */
+  function toast(msg, bad) {
+    let box = $('.toast-box');
+    if (!box) {
+      box = node('<div class="toast-box"></div>');
+      document.body.appendChild(box);
+    }
+    const t = node(`<output class="toast ${bad ? 'bad' : ''}">${esc(msg)}</output>`);
+    box.appendChild(t);
+    setTimeout(() => t.remove(), 3200);
+  }
+
+  // validasi sisi klien: lempar error + tandai field. Server tetap memvalidasi ulang.
+  function need(ok, msg, el) {
+    if (ok) return;
+    if (el) {
+      el.setAttribute('aria-invalid', 'true');
+      el.addEventListener('input', () => el.removeAttribute('aria-invalid'), {
+        once: true,
+      });
+      el.focus();
+    }
+    throw new Error(msg);
+  }
+
+  function modal(opts) {
+    const dlg = node(`<dialog class="modal ${opts.wide ? 'wide' : ''}" aria-labelledby="modalTitle">
+      <header><h2 id="modalTitle">${esc(opts.title)}</h2>
+        <button class="icon-btn" data-x aria-label="Tutup">${ICON.x}</button></header>
+      <div class="modal-b"></div>${opts.actions ? '<footer></footer>' : ''}</dialog>`);
+    const body = $('.modal-b', dlg);
+    if (typeof opts.body === 'string') body.innerHTML = opts.body;
+    else if (opts.body) body.appendChild(opts.body);
+    const m = {
+      el: dlg,
+      body,
+      close() {
+        dlg.close();
+      },
+    };
+    dlg.addEventListener('close', () => dlg.remove());
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) m.close();
+    });
+    $('[data-x]', dlg).addEventListener('click', () => m.close());
+    if (opts.actions) {
+      opts.actions.forEach((a) => {
+        const b = node(`<button class="btn ${a.cls || ''}">${esc(a.label)}</button>`);
+        b.addEventListener('click', async () => {
+          b.disabled = true;
+          try {
+            const keep = await a.run(m, b);
+            if (keep !== false) m.close();
+          } catch (e) {
+            if (e.code === 'AUTH') return forceLogin();
+            toast(e.message, true);
+          }
+          b.disabled = false;
+        });
+        $('footer', dlg).appendChild(b);
+      });
+    }
+    document.body.appendChild(dlg);
+    dlg.showModal();
+    return m;
+  }
+
+  function confirmBox(text, okLabel) {
+    return new Promise((res) => {
+      const m = modal({
+        title: 'Yakin?',
+        body: `<p>${esc(text)}</p>`,
+        actions: [
+          { label: 'Batal', cls: 'paper', run: () => res(false) },
+          {
+            label: okLabel || 'Lanjut',
+            cls: /^Hapus/.test(okLabel || '') ? 'danger' : 'coral',
+            run: () => res(true),
+          },
+        ],
+      });
+      m.el.addEventListener('close', () => res(false));
+    });
+  }
+
+  async function call(action, payload) {
+    try {
+      return await API.call(action, payload);
+    } catch (e) {
+      if (e.code === 'AUTH') forceLogin();
+      throw e;
+    }
+  }
+
+  /* auth */
+  function forceLogin() {
+    stopPolling();
+    leaveWorld();
+    S.me = null;
+    renderAuth('login');
+  }
+
+  function renderAuth(tab) {
+    const crew = [
+      {
+        skin: 2,
+        hairStyle: 2,
+        hairColor: 1,
+        outfit: 2,
+        outfitColor: 0,
+        face: 2,
+        acc: 1,
+      },
+      {
+        skin: 1,
+        hairStyle: 4,
+        hairColor: 5,
+        outfit: 1,
+        outfitColor: 2,
+        face: 0,
+        acc: 0,
+      },
+      {
+        skin: 3,
+        hairStyle: 3,
+        hairColor: 0,
+        outfit: 0,
+        outfitColor: 3,
+        face: 0,
+        acc: 3,
+      },
+    ];
+    const years = [];
+    const y = new Date().getFullYear();
+    for (let i = y; i >= y - 6; i--) years.push(i);
+    root.innerHTML = `<main class="auth">
+      <section class="auth-hero">
+        <header>
+          <p class="wordmark">SOLID<span>+</span></p>
+          <p class="kicker">Social Online Link for Inter-Department</p>
+        </header>
+        <div>
+          <h1>Kenalan sama anak fakultas sebelah, mulai dari sini.</h1>
+          <p>Cari temen pakai ID, ngobrol, bikin grup, lalu atur ketemuan di Blok M atau One Bell Park.</p>
+        </div>
+        <div class="hero-crew" aria-hidden="true">${crew.map((c) => avHtml(c, '', false)).join('')}</div>
+      </section>
+      <section class="auth-card-wrap"><div class="auth-card">
+        <div class="tabs" role="tablist"><button role="tab" data-t="login">Masuk</button>
+          <button role="tab" data-t="register">Daftar</button></div>
+        <form id="authForm" novalidate></form>
+      </div></section></main>`;
+
+    const form = $('#authForm');
+    function paint(t) {
+      $$('.tabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.t === t));
+      if (t === 'login') {
+        form.innerHTML = `
+          <label class="field"><span>ID atau email</span><input class="in" name="id" autocomplete="username" autocapitalize="none" required></label>
+          <label class="field"><span>Password</span><input class="in" name="password" type="password" autocomplete="current-password" required></label>
+          <p class="err" id="authErr" role="alert"></p>
+          <button class="btn block coral" type="submit">Masuk</button>`;
+      } else {
+        form.innerHTML = `
+          <label class="field"><span>Nama lengkap</span><input class="in" name="name" autocomplete="name" maxlength="60" required></label>
+          <label class="field"><span>ID kamu</span><input class="in" name="username" autocapitalize="none" maxlength="20" placeholder="mis. rina.fik" required><small>Huruf kecil, angka, titik, underscore. Ini yang dicari temen-temenmu.</small></label>
+          <label class="field"><span>Email</span><input class="in" name="email" type="email" autocomplete="email" required></label>
+          <div class="row">
+            <label class="field"><span>Fakultas</span><select class="in" name="faculty" required>${FACULTIES.map((f) => `<option value="${f.code}">${esc(f.code)}</option>`).join('')}</select></label>
+            <label class="field"><span>Angkatan</span><select class="in" name="angkatan">${years.map((v) => `<option>${v}</option>`).join('')}</select></label>
+          </div>
+          <fieldset class="org-set"><legend>Organisasi (boleh dikosongkan, lebih dari satu pisahkan dengan koma)</legend>
+            <label class="field"><span>UKM</span><input class="in" name="ukm" maxlength="300" placeholder="mis. Paduan Suara, Futsal"></label>
+            <label class="field"><span>KSM</span><input class="in" name="ksm" maxlength="300" placeholder="mis. KSM Programming, KSM Robotik"></label>
+            <label class="field"><span>Ormawa</span><input class="in" name="ormawa" maxlength="300" placeholder="mis. BEM FIK, HIMA"></label>
+            <small>Bisa diisi atau diubah nanti di profil.</small></fieldset>
+          <label class="field"><span>Password</span><input class="in" name="password" type="password" autocomplete="new-password" minlength="8" required><small>Minimal 8 karakter.</small></label>
+          <p class="err" id="authErr" role="alert"></p>
+          <button class="btn block coral" type="submit">Buat akun</button>`;
+      }
+      form.dataset.mode = t;
+    }
+    paint(tab);
+    $$('.tabs button').forEach((b) => b.addEventListener('click', () => paint(b.dataset.t)));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = $('#authErr');
+      const btn = $('button[type=submit]', form);
+      const mode = form.dataset.mode;
+      const data = Object.fromEntries(new FormData(form).entries());
+      err.textContent = '';
+      btn.disabled = true;
+      try {
+        const f = form.elements;
+        if (mode === 'register') {
+          need(data.name.trim().length >= 2, 'Nama lengkap minimal 2 huruf.', f.name);
+          need(
+            /^[a-z0-9_.]{3,20}$/.test(data.username.trim().toLowerCase()),
+            'ID cuma boleh huruf kecil, angka, titik, underscore (3-20 karakter).',
+            f.username,
+          );
+          need(
+            /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email.trim()),
+            'Format email belum benar.',
+            f.email,
+          );
+          need(data.password.length >= 8, 'Password minimal 8 karakter.', f.password);
+        } else {
+          need(data.id.trim() !== '', 'Isi ID atau emailmu.', f.id);
+          need(data.password !== '', 'Isi passwordmu.', f.password);
+        }
+        const res = await API.call(mode, data);
+        S.me = res.user;
+        await startApp(mode === 'register');
+      } catch (ex) {
+        err.textContent = ex.message;
+        btn.disabled = false;
+      }
+    });
+  }
+
+  /* shell */
+  async function startApp(firstRun) {
+    S.tab = 'chat';
+    S.active = null;
+    S.msgs = {};
+    S.convs = [];
+    root.innerHTML = `<div class="shell" id="shell">
+      <nav class="rail" aria-label="Menu utama">
+        <span class="logo" aria-hidden="true">S<b>+</b></span>
+        <button class="nav-btn" data-tab="chat">${ICON.chat}<span>Chat</span><span class="badge" id="bChat" hidden></span></button>
+        <button class="nav-btn" data-tab="friends">${ICON.people}<span>Teman</span><span class="badge" id="bFr" hidden></span></button>
+        <button class="nav-btn" data-tab="map">${ICON.map}<span>Map</span></button>
+        <button class="nav-btn" data-tab="me">${ICON.user}<span>Profil</span></button>
+      </nav>
+      <main class="content" id="content"></main></div>`;
+    $$('.nav-btn').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
+    await Promise.all([loadOverview(true), loadFriends(true)]);
+    setTab('chat');
+    startPolling();
+    if (firstRun) {
+      toast('Akun jadi. Pilih avatarmu dulu.');
+      openAvatarEditor();
+    }
+  }
+
+  function setTab(tab) {
+    leaveWorld();
+    S.tab = tab;
+    // halaman notifikasi dibuka dari Teman, jadi menu Teman yang menyala
+    const nav = tab === 'notif' || tab === 'myfriends' ? 'friends' : tab;
+    $$('.nav-btn').forEach((b) =>
+      b.dataset.tab === nav
+        ? b.setAttribute('aria-current', 'page')
+        : b.removeAttribute('aria-current'),
+    );
+    const c = $('#content');
+    c.innerHTML = '';
+    $('#shell').classList.toggle('in-chat', tab === 'chat' && !!S.active);
+    if (tab === 'chat') renderChatTab();
+    else if (tab === 'friends') renderFriendsTab();
+    else if (tab === 'notif') renderNotifTab();
+    else if (tab === 'myfriends') renderMyFriendsTab();
+    else if (tab === 'map') renderMapTab();
+    else renderProfileTab();
+  }
+
+  function updateBadges() {
+    const un = S.convs.reduce((n, c) => n + (c.unread || 0), 0);
+    const b1 = $('#bChat'),
+      b2 = $('#bFr');
+    if (b1) {
+      b1.hidden = !un;
+      b1.textContent = un > 99 ? '99+' : un;
+    }
+    if (b2) {
+      b2.hidden = !S.incomingCount;
+      b2.textContent = S.incomingCount;
+    }
+  }
+
+  /* data loaders */
+  async function loadOverview(quiet) {
+    const r = await call('overview');
+    const before = JSON.stringify(S.convs);
+    S.convs = r.convs;
+    S.incomingCount = r.incoming;
+    const prevUnseen = S.notif.unseen;
+    S.notif.unseen = r.notif_unseen || 0;
+    updateBadges();
+    paintBell();
+    if (S.notif.unseen > prevUnseen) onNewActivity().catch(() => {});
+    if (!quiet && S.tab === 'chat' && before !== JSON.stringify(S.convs)) paintConvList();
+  }
+  // Ada aktivitas baru (misalnya permintaanmu diterima): muat ulang daftar teman, lonceng, dan beri tahu.
+  async function onNewActivity() {
+    await Promise.all([loadFriends(), loadNotif(6)]);
+    await loadOverview(true).catch(() => {});
+    const fresh = S.notif.items.find((n) => !n.seen);
+    if (fresh) toast(`${fresh.actor ? nick(fresh.actor) : 'Seseorang'} ${fresh.text}`);
+    if (S.tab === 'friends') {
+      paintFriends();
+      loadSuggest();
+      if ($('#bellMenu') && !$('#bellMenu').hidden) $('#bellMenu').innerHTML = bellMenuHtml();
+    } else if (S.tab === 'myfriends') renderMyFriendsTab();
+    else if (S.tab === 'chat') paintConvList();
+  }
+
+  async function loadFriends() {
+    S.friends = await call('friends_list');
+    S.incomingCount = S.friends.incoming.length;
+    updateBadges();
+  }
+
+  /* chat tab */
+  function renderChatTab() {
+    $('#content').innerHTML = `<div class="split ${S.active ? 'has-chat' : ''}" id="split">
+      <aside class="list">
+        <header class="list-head"><h1>Chat</h1><div class="list-tools">
+          <button class="icon-btn" id="btnJoin" title="Gabung pakai kode" aria-label="Gabung pakai kode">${ICON.key}</button>
+          <button class="icon-btn" id="btnGroup" title="Grup baru" aria-label="Grup baru">${ICON.group}</button></div></header>
+        <form class="conv-search" role="search"><input class="in" id="convQ" type="search" placeholder="Cari nama di chat" aria-label="Cari nama di chat" autocomplete="off" value="${esc(S.convQ)}"></form>
+        <div class="list-body" id="convList"></div>
+      </aside>
+      <section class="chat" id="chatPane"></section></div>`;
+    $('#btnGroup').addEventListener('click', openNewGroup);
+    $('#btnJoin').addEventListener('click', openJoinGroup);
+    $('.conv-search').addEventListener('submit', (e) => e.preventDefault());
+    $('#convQ').addEventListener('input', (e) => {
+      S.convQ = e.target.value;
+      paintConvList();
+    });
+    paintConvList();
+    loadFriends()
+      .then(() => S.convQ && paintConvList())
+      .catch(() => {});
+    if (S.active) renderChatPane();
+    else paintNoChat();
+    $('#shell').classList.toggle('in-chat', !!S.active);
+  }
+
+  function paintNoChat() {
+    const p = $('#chatPane');
+    if (!p) return;
+    p.innerHTML = `<div class="no-chat"><div>
+      <svg class="art" viewBox="0 0 190 120" aria-hidden="true"><rect x="10" y="30" width="70" height="70" rx="18" fill="#B6DFCB" stroke="#66635C" stroke-width="1.75"/><rect x="60" y="10" width="70" height="70" rx="18" fill="#F3CFC9" stroke="#66635C" stroke-width="1.75"/><rect x="110" y="40" width="70" height="70" rx="18" fill="#E6E0D4" stroke="#66635C" stroke-width="1.75"/></svg>
+      <h2>Pilih obrolan</h2><p class="muted">Atau cari teman baru dari fakultas lain.</p>
+      <button class="btn coral" id="goFriends">Cari teman</button></div></div>`;
+    $('#goFriends').addEventListener('click', () => setTab('friends'));
+  }
+
+  function convPreview(c) {
+    const l = c.last;
+    if (!l) return 'Belum ada pesan';
+    if (l.kind === 'plan') return 'Rencana: ' + l.body;
+    const mine = l.user_id === S.me.id;
+    const pre = mine ? 'Kamu: ' : c.type === 'group' && l.nick ? l.nick + ': ' : '';
+    return pre + l.body;
+  }
+
+  function paintConvList() {
+    const box = $('#convList');
+    if (!box) return;
+    if (!S.convs.length && !S.friends.friends.length) {
+      box.innerHTML = `<div class="empty"><h2>Belum ada obrolan</h2>
+        <p>Tambah teman dulu, atau bikin grup dan ajak yang lain.</p>
+        <button class="btn coral" id="emptyFind">Cari teman</button></div>`;
+      $('#emptyFind').addEventListener('click', () => setTab('friends'));
+      return;
+    }
+    const q = S.convQ.trim().toLowerCase();
+    const shown = q ? S.convs.filter((c) => c.name.toLowerCase().includes(q)) : S.convs;
+    // teman yang cocok dengan pencarian tapi belum pernah diajak chat
+    const chatted = new Set(S.convs.filter((c) => c.type === 'dm' && c.other).map((c) => c.other.id));
+    const friendHits = S.friends.friends.filter(
+      (u) =>
+        !chatted.has(u.id) &&
+        (!q || [u.name, u.nickname, u.username].some((v) => String(v || '').toLowerCase().includes(q))),
+    );
+    if (!shown.length && !friendHits.length) {
+      box.innerHTML = `<div class="empty"><p>Tidak ada teman atau chat dengan nama "${esc(S.convQ.trim())}".</p></div>`;
+      return;
+    }
+    const friendRows = friendHits.length
+      ? '<h2 class="list-sub">Teman, belum ada chat</h2><ul>' +
+        friendHits
+          .map(
+            (u) => `<li><button class="conv" data-friend="${u.id}">${avHtml(u.avatar)}
+        <div class="meta"><div class="top"><span class="nm">${esc(nick(u))}</span></div>
+        <div class="pv"><span>${esc(u.faculty)} · @${esc(u.username)}</span></div></div></button></li>`,
+          )
+          .join('') +
+        '</ul>'
+      : '';
+    box.innerHTML =
+      (shown.length ? '<ul>' : '<ul hidden>') +
+      shown
+        .map((c) => {
+          const av =
+            c.type === 'group'
+              ? `<div class="av group">${esc((c.name || '?').trim().slice(0, 2).toUpperCase())}</div>`
+              : avHtml(c.avatar);
+          return `<li><button class="conv ${c.id === S.active ? 'on' : ''}" data-id="${c.id}">${av}
+        <div class="meta"><div class="top"><span class="nm">${esc(c.name)}</span><span class="tm">${esc(shortStamp(c.last ? c.last.created_at : c.created_at))}</span></div>
+        <div class="pv"><span>${esc(convPreview(c))}</span>${c.unread ? `<span class="badge">${c.unread}</span>` : ''}</div></div></button></li>`;
+        })
+        .join('') +
+      '</ul>' +
+      friendRows;
+    $$('.conv[data-id]', box).forEach((b) =>
+      b.addEventListener('click', () => openConv(Number(b.dataset.id))),
+    );
+    $$('.conv[data-friend]', box).forEach((b) =>
+      b.addEventListener('click', () => openDM(Number(b.dataset.friend)).catch((e) => toast(e.message, true))),
+    );
+  }
+
+  const msgState = (id) =>
+    S.msgs[id] || (S.msgs[id] = { list: [], lastId: 0, hasMore: false, loaded: false });
+
+  async function loadMsgs(id, older) {
+    const ms = msgState(id);
+    const payload = { conv_id: id };
+    if (older) payload.before_id = ms.list.length ? ms.list[0].id : 0;
+    else payload.after_id = ms.lastId;
+    const r = await call('msg_list', payload);
+    Object.assign(S.users, r.users || {});
+    let plansChanged = false;
+    (r.plans || []).forEach((p) => {
+      const was = JSON.stringify(S.plans[p.id]);
+      S.plans[p.id] = p;
+      if (was !== JSON.stringify(p)) plansChanged = true;
+    });
+    let added = 0;
+    if (older) {
+      ms.list = r.messages.concat(ms.list);
+      ms.hasMore = r.has_more;
+      added = r.messages.length;
+    } else {
+      const seen = new Set(ms.list.map((m) => m.id));
+      r.messages.forEach((m) => {
+        if (!seen.has(m.id)) {
+          ms.list.push(m);
+          added++;
+        }
+      });
+      if (!ms.loaded) {
+        ms.hasMore = r.has_more;
+        ms.loaded = true;
+      }
+    }
+    ms.lastId = ms.list.length ? ms.list[ms.list.length - 1].id : 0;
+    return { added, plansChanged };
+  }
+
+  async function openConv(id) {
+    S.active = id;
+    const c = S.convs.find((x) => x.id === id);
+    if (c) {
+      c.unread = 0;
+      updateBadges();
+    }
+    if (S.tab !== 'chat') setTab('chat');
+    else {
+      $('#split').classList.add('has-chat');
+      $('#shell').classList.add('in-chat');
+      paintConvList();
+      renderChatPane();
+    }
+    try {
+      await loadMsgs(id);
+      if (S.active === id) paintMsgs(true);
+    } catch (e) {
+      toast(e.message, true);
+    }
+  }
+
+  function closeConv() {
+    S.active = null;
+    $('#split').classList.remove('has-chat');
+    $('#shell').classList.remove('in-chat');
+    paintConvList();
+    paintNoChat();
+  }
+
+  function renderChatPane() {
+    const c = S.convs.find((x) => x.id === S.active);
+    const p = $('#chatPane');
+    if (!c || !p) return;
+    const av =
+      c.type === 'group'
+        ? `<div class="av group sm">${esc((c.name || '?').slice(0, 2).toUpperCase())}</div>`
+        : avHtml(c.avatar, 'sm');
+    const sub =
+      c.type === 'group'
+        ? `${c.members_count} anggota`
+        : c.other
+          ? `${fac(c.other.faculty).name} · ${c.other.angkatan}`
+          : '';
+    p.innerHTML = `<header class="chat-head">
+        <button class="icon-btn back-btn" id="chBack" aria-label="Kembali">${ICON.back}</button>${av}
+        <button class="t t-btn" id="chName" title="Lihat info" aria-label="Info ${esc(c.name)}"><h2>${esc(c.name)}</h2><p>${esc(sub)} <span aria-hidden="true">›</span></p></button>
+        <button class="icon-btn" id="chRoom" title="Map ${c.type === 'group' ? 'grup' : 'berdua'}" aria-label="Map">${ICON.map}</button>
+        <button class="icon-btn" id="chPlan" title="Jadwal" aria-label="Jadwal">${ICON.cal}</button>
+      </header>
+      <ol class="msgs" id="msgs" aria-label="Pesan" aria-live="polite"></ol>
+      <form class="composer" id="composer"><textarea id="msgIn" rows="1" maxlength="1000" placeholder="Tulis pesan" aria-label="Tulis pesan"></textarea>
+        <button class="btn coral" type="submit" aria-label="Kirim">${ICON.send}</button></form>`;
+    $('#chBack').addEventListener('click', closeConv);
+    $('#chRoom').addEventListener('click', () => openRoom(c.id));
+    $('#chPlan').addEventListener('click', () => openSchedule(c.id));
+    $('#chName').addEventListener('click', () =>
+      c.type === 'group' ? openGroupInfo(c.id) : c.other && viewUser(c.other.id),
+    );
+    const ta = $('#msgIn');
+    ta.addEventListener('input', () => {
+      ta.style.height = 'auto';
+      ta.style.height = Math.min(ta.scrollHeight, 120) + 'px';
+    });
+    ta.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer:fine)').matches) {
+        e.preventDefault();
+        $('#composer').requestSubmit();
+      }
+    });
+    $('#composer').addEventListener('submit', sendMsg);
+    $('#msgs').addEventListener('click', onMsgClick);
+    paintMsgs(true);
+  }
+
+  function planCard(m) {
+    const p = S.plans[m.plan_id];
+    if (!p) return '<li class="sys">Rencana ini sudah tidak ada.</li>';
+    const place = PLACES.find((x) => x.key === p.place_key);
+    const map = place
+      ? PLACES.mapUrl(place)
+      : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.place_name);
+    const names = (p.going_names || []).join(', ');
+    return `<li class="plan-wrap"><article class="plan">
+      <header><span>Rencana ketemu</span><span>${esc(dayLabel(p.starts_at))}</span></header>
+      <div class="pb"><h3>${esc(p.title)}</h3>
+        <p class="pl">${ICON.clock}<time datetime="${iso(p.starts_at)}">${esc(fmt(parseWIB(p.starts_at), { weekday: 'long', day: 'numeric', month: 'long' }))}, ${esc(timeOf(p.starts_at))} WIB</time></p>
+        <p class="pl">${ICON.pin}<span>${esc(p.place_name)} · <a href="${esc(map)}" target="_blank" rel="noopener">peta</a></span></p>
+        ${p.note ? `<p class="muted">${esc(p.note)}</p>` : ''}</div>
+      <footer>
+        <button class="btn sm rsvp ${p.mine === 'going' ? 'on' : 'paper'}" data-act="rsvp" data-plan="${p.id}" data-status="going">Ikut (${p.going})</button>
+        <button class="btn sm rsvp no ${p.mine === 'no' ? 'on' : 'paper'}" data-act="rsvp" data-plan="${p.id}" data-status="no">Ga bisa (${p.no})</button>
+        ${names ? `<p class="who-go">Ikut: ${esc(names)}${p.going > (p.going_names || []).length ? ' dan lainnya' : ''}</p>` : ''}</footer></article></li>`;
+  }
+
+  // Tiga kalimat pembuka untuk obrolan kosong. Isinya ikut minat dan fakultas lawan bicara.
+  function openersFor(other) {
+    const mine = S.me.interests || [];
+    const common = (other.interests || []).filter((i) => mine.includes(i));
+    const list = [];
+    if (common.length) {
+      list.push(
+        `Eh, kamu suka ${interestLabel(common[0]).toLowerCase()} juga ya? Biasanya di mana?`,
+      );
+    }
+    if (other.faculty !== S.me.faculty) {
+      list.push(`Anak ${other.faculty} ya? Lagi sibuk apa semester ini?`);
+    }
+    list.push(`Halo, aku ${nick(S.me)} dari ${S.me.faculty}. Boleh kenalan?`);
+    list.push('Besok ada kelas apa aja? Siapa tahu bisa ngopi bareng.');
+    return list.slice(0, 3);
+  }
+
+  function openersHtml(other) {
+    const buttons = openersFor(other)
+      .map((t) => `<button type="button" class="opt" data-opener="${esc(t)}">${esc(t)}</button>`)
+      .join('');
+    return `<li class="openers"><p class="muted">Belum ada pesan. Pilih pembuka atau tulis sendiri.</p>
+      <div class="opt-row">${buttons}</div></li>`;
+  }
+
+  function paintMsgs(stick) {
+    const box = $('#msgs');
+    const c = S.convs.find((x) => x.id === S.active);
+    if (!box || !c) return;
+    const ms = msgState(c.id);
+    const near = box.scrollHeight - box.scrollTop - box.clientHeight < 90;
+    let html = ms.hasMore
+      ? '<li class="more-btn"><button class="btn sm paper flat" data-act="older">Muat pesan lama</button></li>'
+      : '';
+    let day = '',
+      prev = null;
+    if (ms.loaded && !ms.list.length) {
+      html +=
+        c.type !== 'group' && c.other
+          ? openersHtml(c.other)
+          : '<li class="sys">Belum ada pesan. Sapa duluan.</li>';
+    }
+    ms.list.forEach((m) => {
+      const k = dayKey(m.created_at);
+      if (k !== day) {
+        html += `<li class="day-sep"><time datetime="${k}">${esc(dayLabel(m.created_at))}</time></li>`;
+        day = k;
+        prev = null;
+      }
+      if (m.kind === 'plan') {
+        html += planCard(m);
+        prev = null;
+        return;
+      }
+      if (m.kind === 'system') {
+        html += `<li class="sys">${esc(m.body)}</li>`;
+        prev = null;
+        return;
+      }
+      const mine = m.user_id === S.me.id;
+      const first = !prev || prev.user_id !== m.user_id;
+      const u = S.users[m.user_id] || {};
+      const who =
+        !mine && first && c.type === 'group' ? `<span class="who">${esc(nick(u))}</span>` : '';
+      html += `<li class="m ${mine ? 'me' : ''} ${first ? 'first' : 'cont'}">${mine ? '' : avHtml(u.avatar, 'sm')}<p class="bub">${who}${esc(m.body)}<time class="ts" datetime="${iso(m.created_at)}">${esc(timeOf(m.created_at))}</time></p></li>`;
+      prev = m;
+    });
+    box.innerHTML = html;
+    if (stick || near) box.scrollTop = box.scrollHeight;
+  }
+
+  async function onMsgClick(e) {
+    const opener = e.target.closest('[data-opener]');
+    if (opener) {
+      const ta = $('#msgIn');
+      ta.value = opener.dataset.opener;
+      ta.focus();
+      return;
+    }
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    if (b.dataset.act === 'older') {
+      const box = $('#msgs');
+      const h0 = box.scrollHeight;
+      try {
+        await loadMsgs(S.active, true);
+        paintMsgs(false);
+        box.scrollTop = box.scrollHeight - h0;
+      } catch (er) {
+        toast(er.message, true);
+      }
+    } else if (b.dataset.act === 'rsvp') {
+      await rsvp(Number(b.dataset.plan), b.dataset.status);
+    }
+  }
+
+  async function rsvp(planId, status) {
+    try {
+      const p = S.plans[planId];
+      const next = p && p.mine === status ? 'none' : status;
+      const r = await call('plan_rsvp', { plan_id: planId, status: next });
+      S.plans[planId] = Object.assign(S.plans[planId] || {}, r);
+      if (S.tab === 'chat') paintMsgs(false);
+      if (S.sched) S.sched.repaint();
+    } catch (er) {
+      toast(er.message, true);
+    }
+  }
+
+  async function sendMsg(e) {
+    e.preventDefault();
+    const ta = $('#msgIn');
+    const body = ta.value.trim();
+    if (!body || !S.active) return;
+    const id = S.active;
+    ta.value = '';
+    ta.style.height = 'auto';
+    try {
+      await call('msg_send', { conv_id: id, body });
+      await loadMsgs(id);
+      if (S.active === id) paintMsgs(true);
+      loadOverview().catch(() => {});
+    } catch (er) {
+      ta.value = body;
+      toast(er.message, true);
+    }
+  }
+
+  /* groups */
+  function friendPicker(excludeIds) {
+    const list = S.friends.friends.filter((f) => !(excludeIds || []).includes(f.id));
+    if (!list.length) return '<p class="muted">Belum ada teman yang bisa dipilih.</p>';
+    return `<ul class="pick" aria-label="Pilih teman">${list.map((f) => `<li><label>${avHtml(f.avatar, 'sm')}<span class="grow"><b>${esc(nick(f))}</b> <span class="muted">@${esc(f.username)}</span></span>${facChip(f.faculty)}<input type="checkbox" value="${f.id}"></label></li>`).join('')}</ul>`;
+  }
+
+  function openNewGroup() {
+    const b =
+      node(`<div><label class="field"><span>Nama grup</span><input class="in" id="gName" maxlength="40" placeholder="mis. Geng Futsal Lintas Fakultas"></label>
+      <label class="field"><span>Deskripsi (opsional)</span><input class="in" id="gDesc" maxlength="120"></label>
+      <p class="cap">Ajak teman</p>${friendPicker()}</div>`);
+    modal({
+      title: 'Grup baru',
+      body: b,
+      actions: [
+        { label: 'Batal', cls: 'paper', run: () => {} },
+        {
+          label: 'Buat grup',
+          cls: 'coral',
+          run: async () => {
+            const name = $('#gName', b).value.trim();
+            need(name.length >= 3, 'Nama grup minimal 3 huruf.', $('#gName', b));
+            const ids = $$('input:checked', b).map((i) => Number(i.value));
+            const c = await call('group_create', {
+              name,
+              description: $('#gDesc', b).value.trim(),
+              member_ids: ids,
+            });
+            await loadOverview(true);
+            setTimeout(() => {
+              setTab('chat');
+              openConv(c.id);
+            }, 0);
+          },
+        },
+      ],
+    });
+  }
+
+  function openJoinGroup() {
+    const b = node(
+      '<div><label class="field"><span>Kode grup</span><input class="in" id="jCode" maxlength="8" autocapitalize="characters" placeholder="6 karakter"></label></div>',
+    );
+    modal({
+      title: 'Gabung grup',
+      body: b,
+      actions: [
+        { label: 'Batal', cls: 'paper', run: () => {} },
+        {
+          label: 'Gabung',
+          cls: 'coral',
+          run: async () => {
+            const code = $('#jCode', b).value.trim().toUpperCase();
+            need(
+              /^[A-Z0-9]{6}$/.test(code),
+              'Kode grup terdiri dari 6 huruf atau angka.',
+              $('#jCode', b),
+            );
+            const c = await call('group_join', { code });
+            await loadOverview(true);
+            setTimeout(() => {
+              setTab('chat');
+              openConv(c.id);
+            }, 0);
+          },
+        },
+      ],
+    });
+  }
+
+  async function openGroupInfo(id) {
+    let g;
+    try {
+      g = await call('group_info', { conv_id: id });
+    } catch (e) {
+      return toast(e.message, true);
+    }
+    const b = node('<div></div>');
+    const paint = () => {
+      b.innerHTML = `${g.description ? `<p class="muted">${esc(g.description)}</p>` : ''}
+        <div class="code-box"><span class="muted">Kode</span><b>${esc(g.invite_code)}</b><button class="btn sm paper flat" id="cpCode">Salin</button></div>
+        <h3>${g.members.length} anggota</h3>
+        <ul>${g.members.map((m) => `<li class="mem">${avHtml(m.avatar, 'sm')}<span class="grow"><b>${esc(nick(m))}</b> <span class="muted">@${esc(m.username)}</span></span>${facChip(m.faculty)}</li>`).join('')}</ul>
+        <h3>Tambah teman</h3><div id="addBox">${friendPicker(g.members.map((m) => m.id))}</div>`;
+      $('#cpCode', b).addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(g.invite_code);
+          toast('Kode disalin.');
+        } catch (e) {
+          toast('Salin manual: ' + g.invite_code);
+        }
+      });
+    };
+    paint();
+    modal({
+      title: g.name,
+      body: b,
+      actions: [
+        {
+          label: 'Keluar grup',
+          cls: 'paper',
+          run: async () => {
+            if (!(await confirmBox('Keluar dari grup ini?', 'Keluar'))) return false;
+            await call('group_leave', { conv_id: id });
+            S.active = null;
+            await loadOverview(true);
+            setTab('chat');
+          },
+        },
+        {
+          label: 'Tambahkan',
+          cls: 'coral',
+          run: async () => {
+            const ids = $$('#addBox input:checked', b).map((i) => Number(i.value));
+            if (!ids.length) throw new Error('Pilih teman dulu.');
+            await call('group_add', { conv_id: id, user_ids: ids });
+            await loadMsgs(id);
+            paintMsgs(true);
+            await loadOverview(true);
+            renderChatPane();
+            toast('Anggota ditambahkan.');
+          },
+        },
+      ],
+    });
+  }
+
+  /* friends */
+  const isSearching = () => {
+    const f = S.search;
+    return !!(f.q.trim() || f.faculty || f.angkatan || f.interest || f.ukm.trim() || f.ksm.trim());
+  };
+
+  function renderFriendsTab() {
+    const f = S.search;
+    const thisYear = new Date().getFullYear();
+    const years = [];
+    for (let i = thisYear; i >= thisYear - 8; i--) years.push(i);
+    $('#content').innerHTML = `<section class="page"><div class="page-in">
+      <header class="page-head"><div><h1>Teman</h1>
+        <p>Cari pakai ID atau nama, lalu saring sesuai yang kamu cari.</p></div>
+        <div class="head-tools"><button class="btn paper" type="button" id="seeFriends">${ICON.people} Lihat Teman <span class="chip" id="frCount">${S.friends.friends.length}</span></button>
+          <div class="bell-wrap"><button class="icon-btn" id="bell" aria-label="Notifikasi" aria-haspopup="true" aria-expanded="false">${ICON.bell}<span class="badge" id="bellN" hidden></span></button>
+            <div class="bell-menu" id="bellMenu" hidden></div></div></div></header>
+      <form class="searchbar" role="search" id="sform">
+        <input class="in" id="q" type="search" aria-label="Cari ID atau nama" placeholder="Cari ID atau nama, mis. rina" value="${esc(f.q)}" autocomplete="off">
+        <div class="filters">
+          <label class="field"><span>Fakultas</span><select class="in" id="qf"><option value="">Semua</option>${FACULTIES.map((x) => `<option value="${x.code}" ${f.faculty === x.code ? 'selected' : ''}>${esc(x.code)}</option>`).join('')}</select></label>
+          <label class="field"><span>Angkatan</span><select class="in" id="qa"><option value="">Semua</option>${years.map((y) => `<option ${String(y) === String(f.angkatan) ? 'selected' : ''}>${y}</option>`).join('')}</select></label>
+          <label class="field"><span>Minat</span><select class="in" id="qi"><option value="">Semua</option>${INTERESTS.map((x) => `<option value="${x.code}" ${f.interest === x.code ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select></label>
+          <label class="field"><span>UKM</span><input class="in" id="qu" maxlength="60" placeholder="nama UKM" value="${esc(f.ukm)}"></label>
+          <label class="field"><span>KSM</span><input class="in" id="qk" maxlength="60" placeholder="nama KSM" value="${esc(f.ksm)}"></label>
+        </div>
+        <button class="btn sm paper" type="button" id="qreset" hidden>Reset pencarian</button>
+      </form>
+      <section id="resSec" hidden><h2 class="sec-title" id="resTitle">Hasil pencarian</h2>
+        <ul class="grid" id="resGrid"></ul></section>
+      <section aria-labelledby="sugTitle"><h2 class="sec-title" id="sugTitle">Disarankan buatmu</h2>
+        <p class="hint">Diurutkan dari minat yang sama, lalu fakultas yang beda dari kamu.</p>
+        <ul class="grid" id="sugGrid"></ul></section>
+    </div></section>`;
+    $('#sform').addEventListener('submit', (e) => e.preventDefault());
+    let t;
+    const read = () => {
+      f.q = $('#q').value;
+      f.faculty = $('#qf').value;
+      f.angkatan = $('#qa').value;
+      f.interest = $('#qi').value;
+      f.ukm = $('#qu').value;
+      f.ksm = $('#qk').value;
+      clearTimeout(t);
+      t = setTimeout(runSearch, 250);
+    };
+    $('#sform').addEventListener('input', read);
+    $('#qreset').addEventListener('click', () => {
+      Object.assign(f, { q: '', faculty: '', angkatan: '', interest: '', ukm: '', ksm: '' });
+      $('#sform').reset();
+      runSearch();
+    });
+    $('#seeFriends').addEventListener('click', () => setTab('myfriends'));
+    $('#bell').addEventListener('click', toggleBell);
+    $('#bellMenu').addEventListener('click', onBellClick);
+    $('#content').addEventListener('click', onUserCardClick);
+    paintFriends();
+    paintBell();
+    runSearch();
+    loadSuggest();
+  }
+
+  async function loadSuggest() {
+    try {
+      const r = await call('suggest_users');
+      const grid = $('#sugGrid');
+      if (!grid) return;
+      grid.innerHTML = r.users.length
+        ? r.users.map((u) => ucard(Object.assign({}, u, { friend_status: 'none' }))).join('')
+        : '<li class="empty"><h3>Belum ada saran</h3><p>Isi minat di profil atau ajak temanmu daftar.</p></li>';
+    } catch (e) {
+      toast(e.message, true);
+    }
+  }
+
+  /* lonceng: permintaan teman dan log aktivitas */
+  async function loadNotif(limit) {
+    S.notif = await call('notif_list', { limit: limit || 6 });
+    paintBell();
+  }
+
+  function paintBell() {
+    const n = $('#bellN');
+    if (n) {
+      n.hidden = !S.notif.unseen;
+      n.textContent = S.notif.unseen > 99 ? '99+' : S.notif.unseen;
+    }
+  }
+
+  function activityHtml(n) {
+    const who = n.actor ? nick(n.actor) : 'Seseorang';
+    const av = n.actor ? avHtml(n.actor.avatar, 'sm') : '';
+    return `<li class="act-item ${n.seen ? '' : 'new'}">${av}<div><p><b>${esc(who)}</b> ${esc(n.text)}</p>
+      <time class="muted" datetime="${iso(n.created_at)}">${esc(shortStamp(n.created_at))}</time></div></li>`;
+  }
+
+  function requestRows(list) {
+    return list
+      .map(
+        (u) => `<li class="req-item" data-uid="${u.id}">${avHtml(u.avatar, 'sm')}
+        <div class="rb"><b>${esc(nick(u))}</b><span class="muted">${esc(u.faculty)} · ${esc(u.angkatan)}</span></div>
+        <button class="btn sm sage" data-fa="accept" data-id="${u.id}">Terima</button>
+        <button class="btn sm paper" data-fa="decline" data-id="${u.id}">Tolak</button></li>`,
+      )
+      .join('');
+  }
+
+  function bellMenuHtml() {
+    const { requests, items } = S.notif;
+    const reqs = requests.length
+      ? `<h3 class="menu-h">Permintaan pertemanan</h3><ul>${requestRows(requests.slice(0, 3))}</ul>`
+      : '';
+    const acts = items.length
+      ? `<h3 class="menu-h">Aktivitas terbaru</h3><ul>${items.slice(0, 4).map(activityHtml).join('')}</ul>`
+      : '';
+    const none = !reqs && !acts ? '<p class="muted menu-empty">Belum ada notifikasi.</p>' : '';
+    return `${reqs}${acts}${none}<button type="button" class="menu-more" data-more>Selengkapnya</button>`;
+  }
+
+  async function toggleBell() {
+    const menu = $('#bellMenu');
+    const btn = $('#bell');
+    if (!menu.hidden) return closeBell();
+    try {
+      await loadNotif(6);
+    } catch (e) {
+      return toast(e.message, true);
+    }
+    menu.innerHTML = bellMenuHtml();
+    menu.hidden = false;
+    // Di layar sempit menu dibuat selebar layar dan ditaruh tepat di bawah tombol lonceng.
+    menu.style.top = window.matchMedia('(max-width: 899px)').matches
+      ? Math.round(btn.getBoundingClientRect().bottom + 8) + 'px'
+      : '';
+    btn.setAttribute('aria-expanded', 'true');
+    call('notif_seen')
+      .then(() => {
+        S.notif.unseen = 0;
+        paintBell();
+      })
+      .catch(() => {});
+    setTimeout(() => document.addEventListener('click', outsideBell), 0);
+    document.addEventListener('keydown', escBell);
+  }
+
+  function closeBell() {
+    const menu = $('#bellMenu');
+    if (menu) menu.hidden = true;
+    const btn = $('#bell');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('click', outsideBell);
+    document.removeEventListener('keydown', escBell);
+  }
+  function outsideBell(e) {
+    if (!e.target.closest('.bell-wrap')) closeBell();
+  }
+  function escBell(e) {
+    if (e.key === 'Escape') closeBell();
+  }
+
+  async function onBellClick(e) {
+    e.stopPropagation();
+    const btn = e.target.closest('[data-fa]');
+    if (btn) {
+      await friendAct(btn.dataset.fa, Number(btn.dataset.id));
+      if ($('#bellMenu') && !$('#bellMenu').hidden) {
+        await loadNotif(6);
+        $('#bellMenu').innerHTML = bellMenuHtml();
+      }
+      return;
+    }
+    if (e.target.closest('[data-more]')) {
+      closeBell();
+      setTab('notif');
+    }
+  }
+
+  async function renderNotifTab() {
+    $('#content').innerHTML = `<section class="page"><div class="page-in">
+      <header class="page-head back-head">
+        <button class="icon-btn" id="notifBack" aria-label="Kembali ke Teman" title="Kembali">${ICON.back}</button>
+        <div><h1>Notifikasi</h1><p>Permintaan pertemanan dan aktivitas terakhirmu.</p></div></header>
+      <section><h2 class="sec-title">Permintaan pertemanan</h2><ul class="grid" id="nReq"></ul></section>
+      <section><h2 class="sec-title">Log aktivitas</h2><ul class="act-list" id="nAct"></ul></section>
+    </div></section>`;
+    $('#notifBack').addEventListener('click', () => setTab('friends'));
+    $('#content').addEventListener('click', onUserCardClick);
+    try {
+      await loadNotif(100);
+      $('#nReq').innerHTML = S.notif.requests.length
+        ? S.notif.requests.map((u) => ucard(Object.assign({}, u, { friend_status: 'received' }))).join('')
+        : '<li class="empty"><p>Tidak ada permintaan yang menunggu.</p></li>';
+      $('#nAct').innerHTML = S.notif.items.length
+        ? S.notif.items.map(activityHtml).join('')
+        : '<li class="empty"><p>Belum ada aktivitas.</p></li>';
+      await call('notif_seen');
+      S.notif.unseen = 0;
+    } catch (e) {
+      toast(e.message, true);
+    }
+  }
+
+  function orgHtml(u) {
+    const rows = [
+      ['UKM', u.ukm],
+      ['KSM', u.ksm],
+      ['Ormawa', u.ormawa],
+    ].filter((r) => r[1]);
+    if (!rows.length) return '';
+    return `<dl class="org">${rows.map((r) => `<dt>${r[0]}</dt><dd>${r[1].split(',').map((x) => `<span class="chip">${esc(x.trim())}</span>`).join(' ')}</dd>`).join('')}</dl>`;
+  }
+
+  const BADGE_STEPS = [
+    { need: 1, name: 'Kenalan Baru', color: '#7C9473' },
+    { need: 3, name: 'Penjelajah', color: '#D49837' },
+    { need: 6, name: 'Satu UPN', color: '#D96868' },
+  ];
+  const BADGE_GLYPH = [
+    '<circle cx="27" cy="27" r="5" fill="#F7F7F3"/><circle cx="37" cy="27" r="5" fill="#F7F7F3"/><path d="M22 33q10 11 20 0" fill="none" stroke="#F7F7F3" stroke-width="3" stroke-linecap="round"/>',
+    '<path d="M32 15l6 13-6 13-6-13z" fill="#F7F7F3"/><circle cx="32" cy="28" r="3" fill="#3C3D37"/>',
+    '<path d="M32 14l4.2 8.6 9.4 1.4-6.8 6.6 1.6 9.4-8.4-4.4-8.4 4.4 1.6-9.4-6.8-6.6 9.4-1.4z" fill="#F7F7F3"/>',
+  ];
+
+  // Medali kecil bergambar. tier 0 sampai 2, on = sudah dicapai (kalau belum, abu-abu).
+  function medalSvg(tier, on, size = 64) {
+    const st = BADGE_STEPS[tier];
+    const fill = on ? st.color : '#DCDCD3';
+    return `<svg class="medal ${on ? 'on' : ''}" width="${size}" height="${size}" viewBox="0 0 64 64" role="img" aria-label="${esc(st.name)}${on ? '' : ' (belum didapat)'}">
+      <path d="M22 40l-6 18 10-5 6 7 4-20z M42 40l6 18-10-5-6 7-4-20z" fill="${on ? '#455C36' : '#C9C9BF'}" stroke="#3C3D37" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="32" cy="28" r="22" fill="${fill}" stroke="#3C3D37" stroke-width="3"/>
+      <circle cx="32" cy="28" r="17" fill="none" stroke="#F7F7F3" stroke-opacity="${on ? 0.55 : 0.8}" stroke-width="2" stroke-dasharray="3 3"/>
+      ${on ? BADGE_GLYPH[tier] : '<path d="M25 30h14v10H25z M28 30v-4a4 4 0 018 0v4" fill="none" stroke="#9A9A90" stroke-width="3" stroke-linejoin="round"/>'}
+    </svg>`;
+  }
+
+  function badgeChip(name) {
+    const t = BADGE_STEPS.findIndex((x) => x.name === name);
+    return t < 0 ? '' : `<span class="chip badge-chip">${medalSvg(t, true, 16)}${esc(name)}</span>`;
+  }
+
+  // Kartu badge di profil. own = true untuk profil sendiri, false saat melihat profil orang lain.
+  function badgeHtml(b, own = true) {
+    if (!b) return '';
+    const who = own ? 'daftar temanmu' : 'daftar temannya';
+    const tier = BADGE_STEPS.reduce((acc, st, k) => (b.faculties >= st.need ? k : acc), -1);
+    const hero = tier >= 0 ? medalSvg(tier, true, 84) : medalSvg(0, false, 84);
+    const pct = b.next ? Math.min(100, Math.round((b.faculties / b.next.need) * 100)) : 100;
+    const progress = own
+      ? b.next
+        ? `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${b.next.need}" aria-valuenow="${b.faculties}"><i style="width:${pct}%"></i></div>
+           <small>${b.faculties} dari ${b.next.need} fakultas menuju badge ${esc(b.next.name)}. Cari teman dari ${b.next.need - b.faculties} fakultas lain lagi.</small>`
+        : '<small>Badge tertinggi: kamu punya teman dari semua fakultas.</small>'
+      : '';
+    const ladder = BADGE_STEPS.map(
+      (st, k) => `<li class="${k <= tier ? 'on' : ''}">${medalSvg(k, k <= tier, 40)}<b>${esc(st.name)}</b><small>${st.need} fakultas</small></li>`,
+    ).join('');
+    return `<section id="badgeBox" class="bcard ${tier >= 0 ? 'has' : ''}" aria-label="Badge">
+      <div class="bcard-top">${hero}<div><span class="bcard-k">Badge</span>
+        <h3>${esc(b.name || 'Belum ada badge')}</h3>
+        <p>${b.faculties} fakultas lain di ${who}</p></div></div>
+      ${progress}<ol class="bladder" aria-label="Tingkat badge">${ladder}</ol></section>`;
+  }
+
+  function ucard(u, mode) {
+    let act = '';
+    const id = u.id;
+    switch (u.friend_status) {
+      case 'friends':
+        act = `<button class="btn sm" data-fa="chat" data-id="${id}">Chat</button>`;
+        break;
+      case 'sent':
+        act = `<button class="btn sm paper" data-fa="cancel" data-id="${id}">Batalkan</button>`;
+        break;
+      case 'received':
+        act = `<button class="btn sm sage" data-fa="accept" data-id="${id}">Terima</button>
+          <button class="btn sm paper" data-fa="decline" data-id="${id}">Tolak</button>`;
+        break;
+      case 'self':
+        act = '';
+        break;
+      default:
+        act = `<button class="btn sm coral" data-fa="add" data-id="${id}">Tambah</button>`;
+    }
+    return `<li><article class="ucard" data-uid="${id}">${avHtml(u.avatar)}<div class="ub"><strong>${esc(nick(u))}</strong><span class="un">@${esc(u.username)} · ${esc(u.angkatan)}</span>${facChip(u.faculty)}${u.badge_name ? badgeChip(u.badge_name) : ''}<span class="minat">${interestChips(u.interests, 3)}</span></div>
+      <div class="ua">${act}</div></article></li>`;
+  }
+
+  function paintFriends() {
+    const f = S.friends;
+    const count = $('#frCount');
+    if (!count) return;
+    count.textContent = f.friends.length;
+  }
+
+  function renderMyFriendsTab() {
+    $('#content').innerHTML = `<section class="page"><div class="page-in">
+      <header class="page-head back-head">
+        <button class="icon-btn" id="mfBack" aria-label="Kembali ke Teman" title="Kembali">${ICON.back}</button>
+        <div><h1>Teman kamu</h1><p><span id="mfCount">0</span> orang di daftar temanmu.</p></div></header>
+      <ul class="grid" id="frGrid"></ul></div></section>`;
+    $('#mfBack').addEventListener('click', () => setTab('friends'));
+    $('#content').addEventListener('click', onUserCardClick);
+    const paint = () => {
+      const f = S.friends.friends;
+      $('#mfCount').textContent = f.length;
+      $('#frGrid').innerHTML = f.length
+        ? f.map((u) => ucard(Object.assign({}, u, { friend_status: 'friends' }))).join('')
+        : '<li class="empty"><h3>Belum ada teman</h3><p>Cari lewat kolom pencarian di halaman Teman.</p></li>';
+    };
+    paint();
+    loadFriends().then(() => $('#frGrid') && paint()).catch((e) => toast(e.message, true));
+  }
+
+  async function runSearch() {
+    const seq = ++S.search.seq;
+    const sec = $('#resSec');
+    if (!sec) return;
+    const on = isSearching();
+    sec.hidden = !on;
+    $('#qreset').hidden = !on;
+    if (!on) return;
+    try {
+      const f = S.search;
+      const r = await call('search_users', {
+        q: f.q.trim(),
+        faculty: f.faculty,
+        angkatan: f.angkatan,
+        interest: f.interest,
+        ukm: f.ukm.trim(),
+        ksm: f.ksm.trim(),
+      });
+      if (seq !== S.search.seq || !$('#resGrid')) return;
+      $('#resGrid').innerHTML = r.users.length
+        ? r.users.map((u) => ucard(u)).join('')
+        : `<li class="empty"><h3>Ga ketemu</h3>
+          <p>Coba cek ejaan ID-nya, atau longgarkan filternya.</p></li>`;
+    } catch (e) {
+      toast(e.message, true);
+    }
+  }
+
+  async function onUserCardClick(e) {
+    const btn = e.target.closest('[data-fa]');
+    if (btn) {
+      e.stopPropagation();
+      return friendAct(btn.dataset.fa, Number(btn.dataset.id));
+    }
+    const card = e.target.closest('.ucard');
+    if (card) viewUser(Number(card.dataset.uid));
+  }
+
+  async function friendAct(kind, uid) {
+    try {
+      if (kind === 'chat') return openDM(uid);
+      if (kind === 'add') {
+        await call('friend_request', { user_id: uid });
+        toast('Permintaan terkirim.');
+      } else if (kind === 'cancel' || kind === 'decline')
+        await call('friend_remove', { user_id: uid });
+      else if (kind === 'accept') {
+        await call('friend_respond', { user_id: uid, accept: true });
+        toast('Kalian sekarang berteman.');
+      } else if (kind === 'remove') {
+        if (!(await confirmBox('Hapus dari daftar teman?', 'Hapus'))) return;
+        await call('friend_remove', { user_id: uid });
+      }
+      await loadFriends();
+      // teman baru (atau yang dihapus) langsung tercermin di daftar chat
+      await loadOverview(true).catch(() => {});
+      if (S.tab === 'friends') {
+        paintFriends();
+        runSearch();
+        loadSuggest();
+        loadNotif(6).catch(() => {});
+      } else if (S.tab === 'notif') renderNotifTab();
+      else if (S.tab === 'myfriends') renderMyFriendsTab();
+    } catch (er) {
+      toast(er.message, true);
+    }
+  }
+
+  async function openDM(uid) {
+    const c = await call('dm_open', { user_id: uid });
+    await loadOverview(true);
+    S.active = null;
+    setTab('chat');
+    openConv(c.id);
+  }
+
+  async function viewUser(id) {
+    let u;
+    try {
+      u = await call('user_get', { user_id: id });
+    } catch (e) {
+      return toast(e.message, true);
+    }
+    const vis = u.friend_status === 'friends' || u.friend_status === 'self';
+    const b = node(`<article class="vprof">
+      <div class="vp-top"><div class="av lg">${A.svg(u.avatar, { head: true })}</div>
+        <div><h3>${esc(nick(u))}</h3>
+          <p class="muted">${esc(u.name)} · @${esc(u.username)}</p>
+          <p>${facChip(u.faculty)} <span class="chip">Angkatan ${esc(u.angkatan)}</span></p>
+          ${u.bio ? `<p>${esc(u.bio)}</p>` : ''}</div></div>
+      ${badgeHtml(u.badge, u.friend_status === 'self')}
+      <div class="vp-rest">${u.interests && u.interests.length ? `<p class="minat">${interestChips(u.interests)}</p>` : ''}
+        ${orgHtml(u)}
+        ${vis ? `<dl><dt>Roblox</dt><dd>${esc(u.roblox || '-')}</dd><dt>Instagram</dt><dd>${u.instagram ? '@' + esc(u.instagram) : '-'}</dd></dl>` : '<p class="muted">Roblox dan Instagram baru kelihatan setelah berteman.</p>'}
+      </div></article>`);
+    const actions = [];
+    if (u.friend_status === 'none')
+      actions.push({
+        label: 'Tambah teman',
+        cls: 'coral',
+        run: async () => {
+          await friendAct('add', u.id);
+        },
+      });
+    if (u.friend_status === 'sent')
+      actions.push({
+        label: 'Batalkan permintaan',
+        cls: 'paper',
+        run: async () => {
+          await friendAct('cancel', u.id);
+        },
+      });
+    if (u.friend_status === 'received') {
+      actions.push({
+        label: 'Tolak',
+        cls: 'paper',
+        run: async () => {
+          await friendAct('decline', u.id);
+        },
+      });
+      actions.push({
+        label: 'Terima',
+        cls: 'sage',
+        run: async () => {
+          await friendAct('accept', u.id);
+        },
+      });
+    }
+    if (u.friend_status === 'friends') {
+      actions.push({
+        label: 'Hapus teman',
+        cls: 'paper',
+        run: async () => {
+          await friendAct('remove', u.id);
+        },
+      });
+      actions.push({
+        label: 'Kirim chat',
+        cls: 'coral',
+        run: async () => {
+          await openDM(u.id);
+        },
+      });
+    }
+    modal({
+      title: 'Profil',
+      body: b,
+      actions: actions.length ? actions : null,
+    });
+  }
+
+  /* jadwal: dibuka dari ikon kalender di dalam chat */
+  function paintPlanList(box, list, refresh) {
+    if (!list.length) {
+      box.innerHTML =
+        '<div class="empty card"><h2>Belum ada rencana</h2><p>Buat rencana di tab sebelah, nanti muncul di sini dan di chat.</p></div>';
+      return;
+    }
+    box.innerHTML =
+      '<ul>' +
+      list
+        .map((p) => {
+          const d = parseWIB(p.starts_at);
+          const place = PLACES.find((x) => x.key === p.place_key);
+          const map = place
+            ? PLACES.mapUrl(place)
+            : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.place_name);
+          return `<li><article class="pitem"><time class="dateblock" datetime="${iso(p.starts_at)}"><small>${esc(fmt(d, { month: 'short' }))}</small><b>${esc(fmt(d, { day: 'numeric' }))}</b></time>
+        <div class="pi"><h3>${esc(p.title)}</h3>
+          <p class="muted">${esc(fmt(d, { weekday: 'long' }))}, ${esc(timeOf(p.starts_at))} WIB · <a href="${esc(map)}" target="_blank" rel="noopener">${esc(p.place_name)}</a></p>
+          <p class="muted">${p.going} ikut${p.no ? ', ' + p.no + ' ga bisa' : ''}</p>
+          ${p.note ? `<p class="muted">${esc(p.note)}</p>` : ''}
+          <div class="acts"><button class="btn sm rsvp ${p.mine === 'going' ? 'on' : 'paper'}" data-rs="${p.id}" data-st="going">Ikut</button>
+            <button class="btn sm rsvp no ${p.mine === 'no' ? 'on' : 'paper'}" data-rs="${p.id}" data-st="no">Ga bisa</button>
+            ${
+              p.creator_id === S.me.id
+                ? `<button class="btn sm paper" data-edit="${p.id}">Ubah</button>
+              <button class="btn sm danger" data-del="${p.id}">Hapus</button>`
+                : ''
+            }</div></div></article></li>`;
+        })
+        .join('') +
+      '</ul>';
+    $$('[data-rs]', box).forEach((b) =>
+      b.addEventListener('click', () => rsvp(Number(b.dataset.rs), b.dataset.st)),
+    );
+    $$('[data-edit]', box).forEach((b) =>
+      b.addEventListener('click', () =>
+        openPlanModal({ plan: S.plans[b.dataset.edit], onDone: refresh }),
+      ),
+    );
+    $$('[data-del]', box).forEach((b) =>
+      b.addEventListener('click', async () => {
+        if (!(await confirmBox('Rencana ini dihapus dari jadwal dan dari chat. Lanjut?', 'Hapus')))
+          return;
+        try {
+          await call('plan_delete', { plan_id: Number(b.dataset.del) });
+          toast('Rencana dihapus.');
+          refresh();
+        } catch (e) {
+          toast(e.message, true);
+        }
+      }),
+    );
+  }
+
+  async function openSchedule(convId) {
+    const c = S.convs.find((x) => x.id === convId);
+    if (!c) return;
+    const body = node(`<div class="sched">
+      <div class="tabs" role="tablist"><button type="button" role="tab" data-t="new">Buat rencana</button>
+        <button type="button" role="tab" data-t="list">Rencana mendatang</button></div>
+      <div class="sched-body"></div></div>`);
+    const box = $('.sched-body', body);
+    let list = [];
+
+    function show(t) {
+      $$('.tabs button', body).forEach((b) => b.setAttribute('aria-selected', b.dataset.t === t));
+      if (t === 'new') showNew();
+      else showList();
+    }
+
+    function showNew() {
+      const form = planForm({ convId });
+      const send = node('<button class="btn coral block" type="button">Kirim rencana</button>');
+      send.addEventListener('click', async () => {
+        send.disabled = true;
+        try {
+          const data = readPlanForm(form);
+          await call('plan_create', Object.assign({ conv_id: convId }, data));
+          toast('Rencana terkirim ke chat.');
+          await loadOverview(true);
+          if (S.tab === 'chat' && S.active === convId) {
+            await loadMsgs(convId);
+            paintMsgs(true);
+            paintConvList();
+          }
+          show('list');
+        } catch (e) {
+          toast(e.message, true);
+          send.disabled = false;
+        }
+      });
+      box.replaceChildren(form, send);
+    }
+
+    async function showList() {
+      box.innerHTML = '<p class="muted">Memuat...</p>';
+      try {
+        const r = await call('plan_list');
+        r.plans.forEach((p) => {
+          S.plans[p.id] = p;
+        });
+        list = r.plans.filter((p) => p.conv_id === convId).map((p) => p.id);
+        S.sched.repaint();
+      } catch (e) {
+        box.innerHTML = '';
+        toast(e.message, true);
+      }
+    }
+
+    S.sched = {
+      repaint() {
+        if (!$('.sched-body', body).isConnected) return;
+        const tab = $('.tabs [aria-selected=true]', body);
+        if (!tab || tab.dataset.t !== 'list') return;
+        paintPlanList(
+          box,
+          list.map((id) => S.plans[id]).filter(Boolean),
+          showList,
+        );
+      },
+    };
+    $$('.tabs button', body).forEach((b) => b.addEventListener('click', () => show(b.dataset.t)));
+    const m = modal({ title: 'Jadwal · ' + c.name, body, wide: true });
+    m.el.addEventListener('close', () => {
+      S.sched = null;
+    });
+    show('new');
+  }
+
+  // Isian form rencana. Dipakai buat rencana baru (tab Jadwal di chat) dan ubah rencana.
+  function planForm(pre) {
+    const ed = pre.plan;
+    const tmr = new Intl.DateTimeFormat('sv-SE', { timeZone: TZ }).format(
+      new Date(Date.now() + 864e5),
+    );
+    const known = ed && PLACES.some((x) => x.key === ed.place_key);
+    const placeKey = ed ? (known ? ed.place_key : 'other') : pre.placeKey;
+    const b = node(`<div>
+      <label class="field"><span>Mau ngapain</span><input class="in" id="pTitle" maxlength="60" placeholder="mis. Makan siang bareng" value="${ed ? esc(ed.title) : ''}"></label>
+      <label class="field"><span>Tempat</span><select class="in" id="pPlace">${PLACES.map((p) => `<option value="${p.key}" ${p.key === placeKey ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}<option value="other" ${placeKey === 'other' ? 'selected' : ''}>Tempat lain...</option></select></label>
+      <label class="field" id="pOtherW" ${placeKey === 'other' ? '' : 'hidden'}><span>Nama tempat</span><input class="in" id="pOther" maxlength="60" value="${placeKey === 'other' && ed ? esc(ed.place_name) : ''}"></label>
+      <div class="row"><label class="field"><span>Tanggal</span><input class="in" id="pDate" type="date" min="${todayWIB()}" value="${ed ? ed.starts_at.slice(0, 10) : tmr}"></label>
+      <label class="field"><span>Jam (WIB)</span><input class="in" id="pTime" type="time" value="${ed ? ed.starts_at.slice(11, 16) : '15:00'}"></label></div>
+      <label class="field"><span>Catatan (opsional)</span><input class="in" id="pNote" maxlength="120" placeholder="mis. kumpul di lobi jam 14.45" value="${ed ? esc(ed.note) : ''}"></label></div>`);
+    const sel = $('#pPlace', b);
+    sel.addEventListener('change', () => {
+      $('#pOtherW', b).hidden = sel.value !== 'other';
+    });
+    return b;
+  }
+
+  function readPlanForm(b) {
+    const key = $('#pPlace', b).value;
+    const place = PLACES.find((p) => p.key === key);
+    const name = key === 'other' ? $('#pOther', b).value.trim() : place.name;
+    const date = $('#pDate', b).value;
+    const time = $('#pTime', b).value;
+    need(
+      $('#pTitle', b).value.trim().length >= 2,
+      'Judul rencana minimal 2 huruf.',
+      $('#pTitle', b),
+    );
+    need(name.length >= 2, 'Isi nama tempatnya.', $('#pOther', b));
+    need(date && time, 'Isi tanggal dan jamnya.', $('#pDate', b));
+    need(
+      parseWIB(date + ' ' + time + ':00').getTime() > Date.now() - 3e5,
+      'Waktunya sudah lewat. Pilih waktu yang akan datang.',
+      $('#pDate', b),
+    );
+    return {
+      title: $('#pTitle', b).value.trim(),
+      place_key: key === 'other' ? '' : key,
+      place_name: name,
+      starts_at: date + ' ' + time + ':00',
+      note: $('#pNote', b).value.trim(),
+    };
+  }
+
+  function openPlanModal(pre) {
+    const ed = pre.plan;
+    const b = planForm(pre);
+    modal({
+      title: 'Ubah rencana',
+      body: b,
+      actions: [
+        { label: 'Batal', cls: 'paper', run: () => {} },
+        {
+          label: 'Simpan',
+          cls: 'coral',
+          run: async () => {
+            await call('plan_update', Object.assign({ plan_id: ed.id }, readPlanForm(b)));
+            toast('Rencana diperbarui.');
+            if (pre.onDone) pre.onDone();
+          },
+        },
+      ],
+    });
+  }
+
+  /* profile */
+  function renderProfileTab() {
+    const u = S.me;
+    const val = (k) => esc(u[k] || '');
+    $('#content').innerHTML = `<section class="page"><div class="page-in">
+      <header class="page-head"><div><h1>Profil</h1>
+        <p>Begini kamu kelihatan di mata temen-temenmu.</p></div></header>
+      <div class="prof">
+        <div class="prof-side"><div class="av xl">${A.svg(u.avatar, { head: true })}</div>
+          <div><h2 id="profNick">${esc(nick(u))}</h2><p class="muted">@${esc(u.username)}</p></div>
+          ${badgeHtml(u.badge)}
+          <button class="btn coral" id="editAv">Ubah avatar</button></div>
+        <form class="card" id="profForm" novalidate>
+          <div class="card-head"><h2>Data diri</h2>
+            <button class="icon-btn" type="button" id="editBtn" title="Edit profil" aria-label="Edit profil">${ICON.edit}</button></div>
+          <fieldset id="profFields" disabled>
+          <div class="row"><label class="field"><span>Nama panggilan</span><input class="in" name="nickname" maxlength="20" value="${val('nickname')}"></label>
+            <label class="field"><span>Nama lengkap</span><input class="in" name="name" maxlength="60" value="${val('name')}"></label></div>
+          <div class="row"><label class="field"><span>Nickname Roblox</span><input class="in" name="roblox" maxlength="40" value="${val('roblox')}"></label>
+            <label class="field"><span>Instagram</span><input class="in" name="instagram" maxlength="30" placeholder="tanpa @" value="${val('instagram')}"></label></div>
+          <p class="hint">Roblox dan Instagram cuma kelihatan oleh teman yang sudah kamu terima.</p>
+          <div class="row"><label class="field"><span>Fakultas</span><select class="in" name="faculty">${FACULTIES.map((f) => `<option value="${f.code}" ${f.code === u.faculty ? 'selected' : ''}>${esc(f.code)} · ${esc(f.name)}</option>`).join('')}</select></label>
+            <label class="field"><span>Angkatan</span><input class="in" name="angkatan" type="number" min="2000" max="2100" value="${val('angkatan')}"></label></div>
+          <div class="row three"><label class="field"><span>UKM</span><input class="in" name="ukm" maxlength="300" placeholder="pisahkan dengan koma" value="${val('ukm')}"></label>
+            <label class="field"><span>KSM</span><input class="in" name="ksm" maxlength="300" placeholder="pisahkan dengan koma" value="${val('ksm')}"></label>
+            <label class="field"><span>Ormawa</span><input class="in" name="ormawa" maxlength="300" placeholder="pisahkan dengan koma" value="${val('ormawa')}"></label></div>
+          <label class="field"><span>Bio singkat</span><textarea class="in" name="bio" maxlength="160" rows="2" placeholder="mis. suka futsal, lagi cari temen belajar statistik">${val('bio')}</textarea></label>
+          <fieldset class="minat-set" id="minatSet"><legend>Minat (maksimal ${INTEREST_MAX})</legend>
+            <div class="opt-row">${INTERESTS.map((i) => `<label class="opt-check"><input type="checkbox" name="interests" value="${i.code}" ${(u.interests || []).includes(i.code) ? 'checked' : ''}><span>${esc(i.label)}</span></label>`).join('')}</div>
+          </fieldset></fieldset>
+          <p class="err" id="profErr" role="alert"></p>
+          <div class="btn-row"><button class="btn coral" type="submit" id="saveBtn" hidden>Simpan</button>
+            <button class="btn paper" type="button" id="cancelBtn" hidden>Batal</button>
+            <button class="btn paper" type="button" id="logout">Keluar</button></div>
+        </form></div>
+      <aside class="teaser">${ICON.cube}<div><h2>Map kampus</h2>
+        <p>Ketemu pakai avatarmu di Map kampus, atau buka Map khusus grup lewat ikon peta di dalam chat.</p></div></aside>
+    </div></section>`;
+    $('#editAv').addEventListener('click', openAvatarEditor);
+    // Isian terkunci sampai ikon edit ditekan, jadi tidak ada yang berubah karena salah pencet.
+    const setEdit = (on) => {
+      $('#profFields').disabled = !on;
+      $('#saveBtn').hidden = !on;
+      $('#cancelBtn').hidden = !on;
+      $('#editBtn').hidden = on;
+      $('#logout').hidden = on;
+      if (on) $('#profForm').elements.nickname.focus();
+    };
+    $('#editBtn').addEventListener('click', () => setEdit(true));
+    $('#cancelBtn').addEventListener('click', renderProfileTab);
+    call('me')
+      .then((r) => {
+        S.me = r.user;
+        const box = $('#badgeBox');
+        if (box) box.outerHTML = badgeHtml(r.user.badge);
+      })
+      .catch(() => {});
+    $('#logout').addEventListener('click', async () => {
+      try {
+        await API.call('logout');
+      } catch (e) {
+        /* session may be gone already */
+      }
+      forceLogin();
+    });
+    $('#profForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = $('#profErr');
+      err.textContent = '';
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      data.interests = $$('input[name=interests]:checked', e.target).map((i) => i.value);
+      try {
+        const f = e.target.elements;
+        need(
+          data.interests.length <= INTEREST_MAX,
+          `Pilih maksimal ${INTEREST_MAX} minat.`,
+          $('#minatSet input'),
+        );
+        need(data.nickname.trim().length >= 2, 'Nama panggilan minimal 2 huruf.', f.nickname);
+        need(data.name.trim().length >= 2, 'Nama lengkap minimal 2 huruf.', f.name);
+        need(
+          data.instagram === '' ||
+            /^[A-Za-z0-9_.]{1,30}$/.test(data.instagram.trim().replace(/^@/, '')),
+          'Username Instagram tidak valid.',
+          f.instagram,
+        );
+        const r = await call('profile_update', data);
+        S.me = r.user;
+        toast('Profil tersimpan.');
+        renderProfileTab();
+      } catch (ex) {
+        err.textContent = ex.message;
+      }
+    });
+  }
+
+  function openAvatarEditor() {
+    const cfg = A.clampCfg(S.me.avatar);
+    const b = node(
+      '<div class="ed"><div class="ed-prev"><div class="av" id="edPrev"></div><button class="btn sm paper" id="edRand">Acak</button></div><div class="ed-opts" id="edOpts"></div></div>',
+    );
+    const swatchRow = (key, title, colors) =>
+      `<div><h3>${title}</h3>
+        <div class="opt-row">${colors.map((c, i) => `<button type="button" class="sw ${cfg[key] === i ? 'on' : ''}" aria-pressed="${cfg[key] === i}" style="background:${c}" data-k="${key}" data-v="${i}" aria-label="${title} ${i + 1}"></button>`).join('')}</div></div>`;
+    const optRow = (key, title, names) =>
+      `<div><h3>${title}</h3>
+        <div class="opt-row">${names.map((n, i) => `<button type="button" class="opt ${cfg[key] === i ? 'on' : ''}" aria-pressed="${cfg[key] === i}" data-k="${key}" data-v="${i}">${n}</button>`).join('')}</div></div>`;
+    const paint = () => {
+      $('#edPrev', b).innerHTML = A.svg(cfg);
+      $('#edOpts', b).innerHTML =
+        swatchRow('skin', 'Warna kulit', A.SKINS) +
+        optRow('hairStyle', 'Rambut', A.OPTIONS.hairStyle) +
+        swatchRow('hairColor', 'Warna rambut', A.HAIR_COLORS) +
+        optRow('face', 'Ekspresi', A.OPTIONS.face) +
+        optRow('outfit', 'Baju', A.OPTIONS.outfit) +
+        swatchRow('outfitColor', 'Warna baju', A.CLOTH_COLORS) +
+        swatchRow('pants', 'Celana', A.PANTS) +
+        optRow('acc', 'Aksesori', A.OPTIONS.acc);
+    };
+    paint();
+    b.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-k]');
+      if (t) {
+        cfg[t.dataset.k] = Number(t.dataset.v);
+        paint();
+      }
+    });
+    $('#edRand', b).addEventListener('click', () => {
+      Object.assign(cfg, A.random());
+      paint();
+    });
+    modal({
+      title: 'Avatar',
+      body: b,
+      wide: true,
+      actions: [
+        { label: 'Batal', cls: 'paper', run: () => {} },
+        {
+          label: 'Simpan avatar',
+          cls: 'coral',
+          run: async () => {
+            const r = await call('profile_update', { avatar: cfg });
+            S.me = r.user;
+            if (S.tab === 'me') renderProfileTab();
+            toast('Avatar tersimpan.');
+          },
+        },
+      ],
+    });
+  }
+
+  /* ruang 3D */
+  function openRoom(convId) {
+    const c = S.convs.find((x) => x.id === convId);
+    if (!c || S.room) return;
+    const ov = node(`<section class="room" aria-label="Ruang 3D">
+      <header class="room-head"><button class="icon-btn" data-back aria-label="Keluar ruangan">${ICON.back}</button>
+        <div class="t"><h2>Ruang 3D · ${esc(c.name)}</h2>
+          <p id="roomCount">1 orang di ruangan</p></div></header>
+      <canvas class="room-cv" aria-label="Ruang 3D. Ketuk lantai untuk berjalan."></canvas>
+      <div class="room-tools"><div class="emotes" role="group" aria-label="Emote">
+        <button type="button" class="chip" data-emote="wave" title="Tombol 1">Lambai</button>
+        <button type="button" class="chip" data-emote="dance" title="Tombol 2">Joget</button>
+        <button type="button" class="chip" data-emote="jump" title="Tombol 3">Lompat</button></div>
+        <select class="theme-sel" aria-label="Tema ruangan"></select></div>
+      <p class="room-hint">Ketuk lantai untuk jalan, ketuk avatar untuk profil.</p>
+      <form class="composer room-comp"><textarea rows="1" maxlength="200" placeholder="Ketik, muncul di atas kepalamu" aria-label="Pesan"></textarea><button class="btn coral" type="submit" aria-label="Kirim">${ICON.send}</button></form></section>`);
+    document.body.appendChild(ov);
+    const KEYMAP = { 1: 'wave', 2: 'dance', 3: 'jump', ' ': 'jump' };
+    let pendingEmote = '';
+    const hooks = {
+      onPick: (id) => {
+        if (S.users[id]) viewUser(id);
+      },
+      onKey: (k) => {
+        const t = document.activeElement;
+        if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.tagName === 'SELECT'))
+          return false;
+        if (!KEYMAP[k]) return false;
+        doEmote(KEYMAP[k]);
+        return true;
+      },
+    };
+    const R = window.Room3D.create($('canvas', ov), hooks);
+    function doEmote(type) {
+      R.emote(type);
+      pendingEmote = type;
+      sync();
+    }
+    $$('[data-emote]', ov).forEach((b) =>
+      b.addEventListener('click', () => doEmote(b.dataset.emote)),
+    );
+    const sel = $('.theme-sel', ov);
+    sel.innerHTML = R.themes()
+      .map((t) => `<option value="${t.key}">${esc(t.label)}</option>`)
+      .join('');
+    try {
+      const saved = localStorage.getItem('solid_room_theme');
+      if (saved && R.themes().some((t) => t.key === saved)) {
+        sel.value = saved;
+        R.setTheme(saved);
+      }
+    } catch (e) {}
+    sel.addEventListener('change', () => {
+      R.setTheme(sel.value);
+      try {
+        localStorage.setItem('solid_room_theme', sel.value);
+      } catch (e) {}
+    });
+    R.setSelf({
+      id: S.me.id,
+      name: nick(S.me),
+      cfg: S.me.avatar,
+      x: Math.round((Math.random() * 6 - 3) * 10) / 10,
+      z: 5 + Math.round(Math.random() * 10) / 10,
+    });
+    const room = { id: convId, R, ov, timer: 0, busy: false };
+    S.room = room;
+    const ms = msgState(convId);
+
+    async function sync() {
+      if (room.busy || S.room !== room) return;
+      room.busy = true;
+      try {
+        const st = R.self();
+        const em = pendingEmote;
+        pendingEmote = '';
+        const r = await API.call('room_sync', {
+          conv_id: convId,
+          x: st.x,
+          z: st.z,
+          ry: st.ry,
+          after_id: ms.lastId,
+          emote: em,
+        });
+        if (S.room !== room) return;
+        Object.assign(S.users, r.users || {});
+        (r.plans || []).forEach((p) => {
+          S.plans[p.id] = p;
+        });
+        R.syncPeers(r.peers);
+        const seen = new Set(ms.list.map((m) => m.id));
+        r.messages.forEach((m) => {
+          if (seen.has(m.id)) return;
+          ms.list.push(m);
+          if (m.kind === 'text' && m.user_id !== S.me.id) R.say(m.user_id, m.body);
+        });
+        ms.lastId = ms.list.length ? ms.list[ms.list.length - 1].id : 0;
+        const n = R.count();
+        $('#roomCount', ov).textContent = n + ' orang di ruangan';
+      } catch (e) {
+        if (e.code === 'AUTH') {
+          closeRoom();
+          forceLogin();
+        }
+      } finally {
+        room.busy = false;
+      }
+    }
+
+    function closeRoom() {
+      if (S.room !== room) return;
+      clearInterval(room.timer);
+      document.removeEventListener('keydown', onEsc);
+      R.destroy();
+      ov.remove();
+      S.room = null;
+      API.call('room_leave', { conv_id: convId }).catch(() => {});
+      if (S.tab === 'chat' && S.active === convId) {
+        paintMsgs(true);
+        loadOverview().catch(() => {});
+      }
+    }
+    const onEsc = (e) => {
+      if (e.key === 'Escape' && !$('dialog[open]')) closeRoom();
+    };
+    document.addEventListener('keydown', onEsc);
+    $('[data-back]', ov).addEventListener('click', closeRoom);
+
+    const ta = $('textarea', ov);
+    $('form', ov).addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const body = ta.value.trim();
+      if (!body) return;
+      ta.value = '';
+      try {
+        await call('msg_send', { conv_id: convId, body });
+        R.say(S.me.id, body);
+        await loadMsgs(convId);
+      } catch (er) {
+        ta.value = body;
+        toast(er.message, true);
+      }
+    });
+    ta.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        $('form', ov).requestSubmit();
+      }
+    });
+    R.resize();
+    sync();
+    room.timer = setInterval(sync, 1100);
+  }
+
+  /* map kampus: semua pengguna bisa masuk, ketemu, dan usul berteman */
+  function leaveWorld() {
+    const w = S.world;
+    if (!w) return;
+    S.world = null;
+    clearInterval(w.timer);
+    clearInterval(w.near);
+    w.R.destroy();
+    API.call('world_leave').catch(() => {});
+  }
+
+  // Saat keyboard HP terbuka, tinggi aplikasi mengikuti area yang terlihat supaya kolom ketik tidak tertutup.
+  if (window.visualViewport) {
+    const fitHeight = () => {
+      document.documentElement.style.setProperty('--app-h', window.visualViewport.height + 'px');
+      if (window.visualViewport.height < window.innerHeight) window.scrollTo(0, 0);
+    };
+    window.visualViewport.addEventListener('resize', fitHeight);
+    fitHeight();
+  }
+
+  function renderMapTab() {
+    $('#content').innerHTML = `<section class="map-page">
+      <header class="map-head"><div><h1>Map kampus</h1><p id="mapCount">1 orang di map</p></div>
+        <p class="map-hint">Ketuk lantai untuk jalan, ketuk avatar untuk lihat profil dan usul berteman.</p></header>
+      <div class="map-stage"><canvas class="room-cv" aria-label="Map kampus UPNVJ. Ketuk lantai untuk berjalan."></canvas>
+        <button type="button" class="btn coral act-btn" id="actBtn" hidden></button>
+        <div class="map-log" id="mapLog" aria-live="polite"></div></div>
+      <form class="map-comp" id="mapComp"><input class="in" id="mapSay" maxlength="120" autocomplete="off" placeholder="Ketik pesan ke semua orang di map" aria-label="Pesan untuk semua orang di map"><button class="btn coral" type="submit" aria-label="Kirim">${ICON.send}</button></form>
+      <div class="emotes map-emotes" role="group" aria-label="Emote">
+        <button type="button" class="chip" data-emote="wave" title="Tombol 1">Lambai</button>
+        <button type="button" class="chip" data-emote="dance" title="Tombol 2">Joget</button>
+        <button type="button" class="chip" data-emote="jump" title="Tombol 3">Lompat</button></div>
+    </section>`;
+    const KEYMAP = { 1: 'wave', 2: 'dance', 3: 'jump', ' ': 'jump' };
+    let pendingEmote = '';
+    let pendingSay = '';
+    let lastChatId = 0;
+    const R = window.Room3D.create($('.map-stage canvas'), {
+      onPick: (id) => viewUser(id),
+      onKey: (k) => {
+        if (!KEYMAP[k] || $('dialog[open]')) return false;
+        doEmote(KEYMAP[k]);
+        return true;
+      },
+    });
+    R.setTheme('kampus');
+    R.setSelf({
+      id: S.me.id,
+      name: nick(S.me),
+      cfg: S.me.avatar,
+      x: Math.round((Math.random() * 6 - 3) * 10) / 10,
+      z: 2 + Math.round(Math.random() * 20) / 10,
+    });
+    const world = { R, timer: 0, near: 0, busy: false };
+    const log = [];
+    const paintLog = () => {
+      const now = Date.now();
+      while (log.length && now - log[0].at > 20000) log.shift();
+      const box = $('#mapLog');
+      if (box) box.innerHTML = log.slice(-5).map((m) => `<p><b>${esc(m.name)}</b> ${esc(m.body)}</p>`).join('');
+    };
+    $('#mapComp').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = $('#mapSay');
+      const body = inp.value.trim();
+      if (!body) return;
+      inp.value = '';
+      pendingSay = body;
+      R.say(S.me.id, body);
+      log.push({ name: nick(S.me), body, at: Date.now() });
+      paintLog();
+      sync();
+    });
+    S.world = world;
+
+    function doEmote(type) {
+      R.emote(type);
+      pendingEmote = type;
+      sync();
+    }
+    $$('[data-emote]').forEach((b) => b.addEventListener('click', () => doEmote(b.dataset.emote)));
+
+    // tombol aktivitas muncul kalau avatarmu berdiri di dekat tempat yang punya kegiatan
+    const act = $('#actBtn');
+    let spot = null;
+    act.addEventListener('click', () => {
+      if (!spot) return;
+      R.say(S.me.id, spot.label);
+      doEmote(spot.emote);
+    });
+    world.near = setInterval(() => {
+      const me = R.self();
+      spot = R.spots().find((s) => Math.hypot(me.x - s.x, me.z - s.z) < s.r) || null;
+      act.hidden = !spot;
+      if (spot) act.textContent = spot.label;
+      paintLog();
+    }, 250);
+
+    async function sync() {
+      if (world.busy || S.world !== world) return;
+      world.busy = true;
+      try {
+        const st = R.self();
+        const em = pendingEmote;
+        pendingEmote = '';
+        const say = pendingSay;
+        pendingSay = '';
+        let r;
+        try {
+          r = await API.call('world_sync', { x: st.x, z: st.z, ry: st.ry, emote: em, say, after_id: lastChatId });
+        } catch (er) {
+          if (say) {
+            toast(er.code === 'SERVER' ? 'Pesan Map gagal dikirim. Cek tabel world_chat sudah ada (lihat README).' : er.message, true);
+            const inp = $('#mapSay');
+            if (inp && !inp.value) inp.value = say;
+          }
+          throw er;
+        }
+        if (S.world !== world) return;
+        R.syncPeers(r.peers);
+        (r.chat || []).forEach((m) => {
+          lastChatId = Math.max(lastChatId, m.id);
+          if (m.user_id === S.me.id) return;
+          R.say(m.user_id, m.body);
+          log.push({ name: m.name, body: m.body, at: Date.now() });
+        });
+        paintLog();
+        const n = $('#mapCount');
+        if (n) n.textContent = R.count() + ' orang di map';
+      } catch (e) {
+        if (e.code === 'AUTH') forceLogin();
+      } finally {
+        world.busy = false;
+      }
+    }
+    R.resize();
+    sync();
+    world.timer = setInterval(sync, 1100);
+  }
+
+  /* polling */
+  function startPolling() {
+    stopPolling();
+    S.timers.push(setInterval(pollChat, 3500), setInterval(pollOverview, 9000));
+    document.addEventListener('visibilitychange', onVisible);
+  }
+  function stopPolling() {
+    S.timers.forEach(clearInterval);
+    S.timers = [];
+    document.removeEventListener('visibilitychange', onVisible);
+  }
+  function onVisible() {
+    if (!document.hidden && S.me) {
+      pollChat();
+      pollOverview();
+    }
+  }
+  async function pollChat() {
+    if (document.hidden || !S.me || S.tab !== 'chat' || !S.active || S.room) return;
+    const id = S.active;
+    try {
+      const r = await API.call('msg_list', {
+        conv_id: id,
+        after_id: msgState(id).lastId,
+      }).then(
+        (res) => res,
+        (e) => {
+          if (e.code === 'AUTH') forceLogin();
+          throw e;
+        },
+      );
+      const ms = msgState(id);
+      Object.assign(S.users, r.users || {});
+      let changed = false;
+      (r.plans || []).forEach((p) => {
+        if (JSON.stringify(S.plans[p.id]) !== JSON.stringify(p)) changed = true;
+        S.plans[p.id] = p;
+      });
+      const seen = new Set(ms.list.map((m) => m.id));
+      r.messages.forEach((m) => {
+        if (!seen.has(m.id)) {
+          ms.list.push(m);
+          changed = true;
+        }
+      });
+      ms.lastId = ms.list.length ? ms.list[ms.list.length - 1].id : 0;
+      if (changed && S.active === id) {
+        paintMsgs(false);
+        loadOverview().catch(() => {});
+      }
+    } catch (e) {
+      /* next tick retries */
+    }
+  }
+  async function pollOverview() {
+    if (document.hidden || !S.me) return;
+    try {
+      await loadOverview();
+      if (S.tab === 'chat' && S.active) {
+        const c = S.convs.find((x) => x.id === S.active);
+        if (c && c.unread) {
+          c.unread = 0;
+          updateBadges();
+        }
+      }
+    } catch (e) {
+      /* next tick retries */
+    }
+  }
+
+  /* boot */
+  async function boot() {
+    try {
+      const r = await API.call('me');
+      S.me = r.user;
+      await startApp(false);
+    } catch (e) {
+      renderAuth('login');
+    }
+  }
+
+  window.SOLID_APP = { boot };
+  boot();
+})();
+
+</script>
+</body>
+</html>
